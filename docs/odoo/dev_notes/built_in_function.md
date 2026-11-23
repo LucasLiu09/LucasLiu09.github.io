@@ -1003,3 +1003,160 @@ if context.get('write_check', False) :
     res['arch'] = etree.tostring(doc)
 return res
 ```
+
+## name_get 与 display_name
+
+用户浏览已打开的单据时看到的是字段 `display_name`；在关系字段里打字搜索时看到的是 `name_get` 的返回文本。默认两者相同，因为 `_compute_display_name` 直接调用 `name_get`。模型把 context 只留给 `name_get` 之后，下拉里的一行字和重新打开单据后的标题就会不同。
+
+### 定位
+
+| 项 | 内容 |
+| :--- | :--- |
+| 源码 | `odoo/models.py`（`name_get`、`_compute_display_name`）；`res.partner` 是分叉样例 |
+| 角色 | ORM 显示名。`display_name` 是自动计算字段；`name_get` 是返回 `[(id, 文本)]` 的方法 |
+| 入口 | 读记录走 `display_name`；`name_search` 走 `name_get` |
+| 相关层 | `name_get` 是默认文案的事实来源；`_compute_display_name` 是字段适配层。重写 compute 且不再调用 `name_get` 后，适配层成为另一套文案 |
+
+### 机制
+
+`display_name` 要能被读取、预取、排序和搜索，所以做成字段。`name_get` 要能随当前界面的 context 改格式，所以留在方法上。默认计算依赖 `_rec_name`，取值等于 `name_get` 的文本。`res.partner` 把 `display_name` 存库，计算时用空 context 调用 `name_get`，地址和邮箱只出现在下拉里。
+
+### 组成
+
+| 对象 | 位置 | 职责 | 关系 |
+| :--- | :--- | :--- | :--- |
+| `display_name` | `odoo/models.py` | 每条记录的稳定标题 | 由 `_compute_display_name` 赋值 |
+| `_compute_display_name` | `odoo/models.py` | 计算该字段 | 默认 `dict(self.name_get())` |
+| `name_get` | `odoo/models.py` | 按当前 context 给出 `(id, 文本)` | 被默认 compute、`name_search`、`name_create` 调用 |
+| `name_search` | `odoo/models.py` | 按名字找记录 | 搜到 id 后调用 `name_get` 生成下拉文案 |
+
+### name_get
+
+- 入口：`name_get()`，无参数，读 `self.env.context`。
+- 条件：模型有 `_rec_name` 时，用该字段的 `convert_to_display_name`；没有则返回 `模型名,id`。子类可用 context 追加地址、邮箱、层级路径。
+- 结果：`[(id, str), ...]`，顺序与 recordset 一致。Many2one 下拉只显示第一行（按 `\n` 切开）。
+- 失败：context 为空时必须回到默认文案。否则空 context 下算出的 `display_name` 会被地址或 HTML 污染。
+
+```1560:1582:odoo/models.py
+def name_get(self):
+    result = []
+    name = self._rec_name
+    if name in self._fields:
+        convert = self._fields[name].convert_to_display_name
+        for record in self:
+            result.append((record.id, convert(record[name], record) or ""))
+    else:
+        for record in self:
+            result.append((record.id, "%s,%s" % (record._name, record.id)))
+    return result
+```
+
+### _compute_display_name
+
+- 入口：读取 `display_name`，或 `_rec_name` 变更后自动重算。
+- 条件：默认实现不看业务 context。`res.partner` 重写后依赖 `name`、`parent_id.display_name` 等，并用 `with_context({})` 去掉地址和邮箱。
+- 结果：每条记录一个字符串。partner 上 `store=True`，参与排序和 `_rec_names_search`。
+- 失败：compute 用到的字段没有写进 `@api.depends` 时，用户改完相关数据，列表标题不刷新。
+
+```1543:1558:odoo/models.py
+@api.depends(lambda self: (self._rec_name,) if self._rec_name else ())
+def _compute_display_name(self):
+    names = dict(self.name_get())
+    for record in self:
+        record.display_name = names.get(record.id)
+```
+
+```311:316:odoo/addons/base/models/res_partner.py
+@api.depends('is_company', 'name', 'parent_id.display_name', 'type', 'company_name')
+def _compute_display_name(self):
+    names = dict(self.with_context({}).name_get())
+    for partner in self:
+        partner.display_name = names.get(partner.id)
+```
+
+### 调用链
+
+默认计算把 `name_get` 写入 `display_name`。用户打开单据走字段；打字搜索走 `name_search`，文案仍由 `name_get` 产生。
+
+```mermaid
+flowchart TD
+  recName["_rec_name"] --> nameGet["name_get"]
+  nameGet --> compute["_compute_display_name"]
+  compute --> displayName["display_name"]
+
+  open["打开列表、表单、再次打开"] --> read["read / web_read"]
+  read --> displayName
+  displayName --> title["标题与已保存的 Many2one"]
+
+  type["在 Many2one 或搜索栏打字"] --> nameSearch["name_search"]
+  nameSearch --> nameGet
+  nameGet --> firstLine["下拉只取第一行"]
+```
+
+浏览已打开的单据：
+
+1. 列表、表单、看板 `read` / `web_read` 带上 `display_name`。
+2. Many2one 重新加载后，`m2oTupleFromData` 优先取 `data.display_name`（`addons/web/static/src/views/fields/many2one/many2one_field.js`）。
+
+在关系字段里打字：
+
+1. 自动完成调用 `name_search`（`relational_utils.js` 的 `loadOptionsSource`）。
+2. `name_search` 搜到 id 后执行 `browse(ids).sudo().name_get()`。
+3. 下拉标签取返回文本的第一行。
+
+### 场景
+
+#### 打开列表或表单
+
+用户看到的标题、Many2one 输入框里已保存的值，都是 `display_name`。联系人列表上是不带地址的名称；改 `name` 后标题随依赖重算。排序和按显示名搜索也用这条已存储的值。
+
+#### 在 Many2one 或搜索栏里打字
+
+候选项来自 `name_get`。字段 context 带 `show_email` 时，下拉是 `名称 <email>`；带 `show_address` 时，下拉只保留第一行，地址换行被切掉。搜索栏、单选、多选勾选框同一路径。
+
+#### 刚选中和再次打开
+
+选中瞬间，输入框显示下拉那一行（`name_get` 的第一行）。保存后再打开，输入框改回 `display_name`。联系人因此会出现「下拉里带邮箱，打开单据后只有名称」。`res.partner` 在字段 context 含 `show_email` 时，两步的调用如下。
+
+```mermaid
+sequenceDiagram
+  actor User as 用户
+  participant Widget as Many2one
+  participant Partner as res.partner
+
+  User->>Widget: 输入关键字
+  Widget->>Partner: name_search，context 含 show_email
+  Partner->>Partner: name_get
+  Partner-->>Widget: 名称，邮箱
+  Widget-->>User: 下拉第一行，选中后输入框暂显这行
+  User->>Widget: 保存后再次打开
+  Widget->>Partner: read display_name
+  Partner->>Partner: with_context 空 name_get
+  Partner-->>Widget: 不含邮箱的存储名
+  Widget-->>User: 输入框改回 display_name
+```
+
+### 边界
+
+- **注意** 只改默认标题、不看 context 时，改 `_rec_name` 或只重写 `name_get` 即可。默认 compute 会跟着变，浏览和下拉仍一致。
+- **警告** 重写 `_compute_display_name` 且不再调用 `name_get` 后，列表标题和下拉文案分成两套。Python 里取名称读 `record.display_name`；要 `[(id, 文本)]` 或随 context 变化的格式时才调用 `name_get`。
+- **警告** 按名字查找改 `_rec_names_search` 或 `_name_search`。`name_get` 不参与 domain。
+
+### 对照
+
+| 维度 | `display_name` / `_compute_display_name` | `name_get` |
+| :--- | :--- | :--- |
+| 用户何时看到 | 列表、表单标题、看板、再次打开后的 Many2one | 打字搜索的下拉、搜索栏候选项、刚选中的那一行 |
+| 文字是否稳定 | 稳定；partner 上不含地址和邮箱，可排序、可搜索 | 随字段 context 变化；多行时界面只显示第一行 |
+| 编码时改哪里 | 要存库、排序、当普通字段用时重写 compute，并写全 `@api.depends` | 要随 context 换格式时重写；context 为空必须回到默认文案 |
+| 返回 | 记录上的一个字符串 | `[(id, str), ...]` |
+| 适用 | 读已打开记录的名称 | RPC、`name_search`、`name_create` |
+
+侧重点：用户觉得「下拉和打开后的标题不一致」时，先看字段 context 是否只影响了 `name_get`。编码时不要两处各写一套拼接；默认只改 `name_get`，只有存储名必须去掉 context 时才像 `res.partner` 那样拆开。
+
+### 参考阅读
+
+- `odoo/models.py`：`name_get`、`_compute_display_name`、`name_search`
+- `odoo/addons/base/models/res_partner.py`：空 context 的存储名，以及 `show_address`、`show_email` 的下拉文案
+- `addons/web/static/src/views/fields/relational_utils.js`：下拉如何截取 `name_get` 第一行
+- [ORM API](https://www.odoo.com/documentation/16.0/developer/reference/backend/orm.html)：`name_get`、`name_search`、`display_name`
