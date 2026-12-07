@@ -75,11 +75,19 @@ const config = {
   ],
 
   plugins: [
-    'plugin-image-zoom'
+    'plugin-image-zoom',
+    './src/plugins/mermaidD3Transition.js',
   ],
 
+  // 官方 Mermaid 主题会替换经典主题里的空 Mermaid 组件。
+  themes: ['@docusaurus/theme-mermaid'],
+
+  markdown: {
+    mermaid: true,
+  },
+
   themeConfig:
-    /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
+    /** @type {import('@docusaurus/preset-classic').ThemeConfig & import('@docusaurus/theme-mermaid').UserThemeConfig} */
     ({
       // Replace with your project's social card
       image: 'img/docusaurus-social-card.jpg',
@@ -170,6 +178,16 @@ const config = {
           },
         ],
         copyright: `Copyright © ${new Date().getFullYear()} Lucas's Notes, Lucas Liu. Built with Docusaurus.`,
+      },
+      mermaid: {
+        theme: {
+          light: 'default',
+          dark: 'dark',
+        },
+        options: {
+          // 默认字体不含中文，节点文字会缺字。
+          fontFamily: 'Segoe UI, PingFang SC, Microsoft YaHei, sans-serif',
+        },
       },
       prism: {
         theme: prismThemes.github,
