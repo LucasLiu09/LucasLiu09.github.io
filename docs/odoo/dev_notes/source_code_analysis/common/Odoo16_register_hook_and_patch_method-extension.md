@@ -4,7 +4,6 @@ sidebar_label: 钩子扩展
 description: 说明 Odoo 16 用 registry hook 与方法 patch 能做哪些扩展，并给出可对照的代码示例。
 tags:
     - odoo
-    - odoo development
 ---
 
 # 钩子扩展

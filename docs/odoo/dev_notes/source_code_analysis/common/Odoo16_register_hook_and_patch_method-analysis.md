@@ -4,7 +4,6 @@ sidebar_label: 模型钩子
 description: Odoo 16 原生 registry hook 与方法 monkey-patch 的机制、调用时机、类层级和可逆性。
 tags:
     - odoo
-    - odoo development
 ---
 
 # 模型钩子

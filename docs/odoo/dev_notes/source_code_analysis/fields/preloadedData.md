@@ -319,7 +319,7 @@ registry.category("preloadedData").add("my_widget", {
 
 ### 7.5 性能建议
 
-:::tips
+:::tip
 把 preloadedData 当作“轻量缓存”，别当成“完整数据源”
 :::
 

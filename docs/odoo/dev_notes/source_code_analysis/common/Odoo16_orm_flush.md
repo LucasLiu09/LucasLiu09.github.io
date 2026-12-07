@@ -8,7 +8,6 @@ keyword:
     - flush
 tags:
     - odoo
-    - odoo development
 last_update:
   date: 2026/9/24
   author: Lucas

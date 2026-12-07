@@ -1,29 +1,178 @@
+# 文档 frontmatter 里的 tags 必须是下面的键。
+# 还没有任何文档使用的标签，不会出现在标签页上。
+
+# 站点现有标签
 odoo:
   label: 'Odoo'
   permalink: '/odoo'
-  description: 'Odoo - ERP'
+  description: 'Odoo 开发笔记'
 
 odoo-web:
   label: 'Odoo Web'
   permalink: '/odoo-web'
-  description: 'Odoo - Web'
+  description: 'Odoo Web 客户端，包括视图、字段、OWL 和 Service'
 
 odoo-controller:
   label: 'Odoo Controller'
   permalink: '/odoo-controller'
-  description: 'Odoo - Controller'
+  description: 'Odoo 控制器和 HTTP 接口'
 
 projectManager:
   label: 'Project Manager'
+  description: '项目管理与认证'
 
 git:
   label: 'Git'
+  description: 'Git 命令和提交说明'
 
 AI:
   label: 'AI'
+  description: '人工智能'
 
 GenAI:
   label: 'Generative AI'
+  description: '生成式人工智能'
 
 Prompt:
   label: 'Prompt(提示词)'
+  description: '提示词和提示工程'
+
+# Odoo 知识域。写笔记时和 odoo 一起用，例如 tags: [odoo, odoo-orm]
+odoo-deploy:
+  label: '部署与配置'
+  permalink: '/odoo-deploy'
+  description: 'Odoo 安装、部署和配置文件'
+
+odoo-orm:
+  label: '模型与 ORM'
+  permalink: '/odoo-orm'
+  description: '模型、约束、onchange 和 ORM'
+
+odoo-security:
+  label: '权限与登录'
+  permalink: '/odoo-security'
+  description: '访问权限、登录和凭据'
+
+odoo-mail:
+  label: '邮件与报表'
+  permalink: '/odoo-mail'
+  description: '邮件模板、QWeb 邮件和报表'
+
+odoo-automation:
+  label: '自动化与钩子'
+  permalink: '/odoo-automation'
+  description: '自动化规则、register_hook 和方法 patch'
+
+odoo-rpc:
+  label: '接口'
+  permalink: '/odoo-rpc'
+  description: 'XML-RPC 和其他对外接口'
+
+odoo-view:
+  label: '视图'
+  permalink: '/odoo-view'
+  description: '表单、列表、看板、搜索和图表视图'
+
+odoo-field:
+  label: '字段'
+  permalink: '/odoo-field'
+  description: '字段组件的扩展和源码'
+
+owl:
+  label: 'OWL'
+  permalink: '/owl'
+  description: 'OWL 组件、生命周期和补丁'
+
+odoo-service:
+  label: 'Service'
+  permalink: '/odoo-service'
+  description: 'Web 客户端 Service'
+
+odoo-translate:
+  label: '翻译'
+  permalink: '/odoo-translate'
+  description: 'Odoo 翻译和多语言字段'
+
+odoo-performance:
+  label: '性能'
+  permalink: '/odoo-performance'
+  description: '性能优化和压测'
+
+odoo-migration:
+  label: '版本迁移'
+  permalink: '/odoo-migration'
+  description: 'Odoo 版本差异和升级改法'
+
+python:
+  label: 'Python'
+  permalink: '/python'
+  description: 'Python 写法和代码片段'
+
+third-party:
+  label: '第三方集成'
+  permalink: '/third-party'
+  description: 'Leaflet、SortableJS 等第三方库'
+
+# 版本。一篇笔记对应哪个版本，就打哪个
+odoo16:
+  label: 'Odoo 16'
+  permalink: '/odoo16'
+  description: 'Odoo 16'
+
+odoo17:
+  label: 'Odoo 17'
+  permalink: '/odoo17'
+  description: 'Odoo 17'
+
+odoo18:
+  label: 'Odoo 18'
+  permalink: '/odoo18'
+  description: 'Odoo 18'
+
+odoo20:
+  label: 'Odoo 20'
+  permalink: '/odoo20'
+  description: 'Odoo 20'
+
+# 笔记类型
+source-code:
+  label: '源码解析'
+  permalink: '/source-code'
+  description: '把原生实现拆开的源码笔记'
+
+# 生成式 AI。和 AI、GenAI、Prompt 一起用
+llm:
+  label: 'LLM'
+  permalink: '/llm'
+  description: '大语言模型'
+
+rag:
+  label: 'RAG'
+  permalink: '/rag'
+  description: '检索增强生成'
+
+superpowers:
+  label: 'Superpowers'
+  permalink: '/superpowers'
+  description: 'Superpowers 技能与开发方法'
+
+ai-workflow:
+  label: 'AI 开发流程'
+  permalink: '/ai-workflow'
+  description: '用 AI 辅助开发的原则和流程'
+
+# 项目管理认证
+pmp:
+  label: 'PMP'
+  permalink: '/pmp'
+  description: 'PMP 项目管理专业人士认证'
+
+cspm:
+  label: 'CSPM'
+  permalink: '/cspm'
+  description: 'CSPM 项目管理专业人员能力评价'
+
+prince2:
+  label: 'PRINCE2'
+  permalink: '/prince2'
+  description: 'PRINCE2 受控环境下的项目管理'
