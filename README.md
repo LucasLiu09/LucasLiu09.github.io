@@ -6,14 +6,13 @@
 
 ## 内容
 
-导航栏对应四套文档，侧边栏定义在 `sidebars.js`：
+导航栏对应三套文档，侧边栏定义在 `sidebars.js`：
 
 | 导航 | 目录 | 说明 |
 | :--- | :--- | :--- |
 | Odoo | `docs/odoo/` | 主体。部署配置、开发笔记、源码解析、前端、自定义模块 |
 | Talk about AI | `docs/GenAI/` | 生成式 AI、提示词、面向 Odoo 的开发流程 |
 | Project Management | `docs/project_manager/` | 项目管理笔记，按目录自动生成侧边栏 |
-| Docusaurus | `docs/intro.md`、`docs/tutorial-basics/`、`docs/tutorial-extras/` | 建站时留下的官方教程 |
 
 `docs/others/` 里的 Git、Python 笔记挂在 Odoo 侧边栏下。博客已关闭。
 

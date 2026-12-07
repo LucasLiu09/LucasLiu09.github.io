@@ -90,7 +90,7 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig & import('@docusaurus/theme-mermaid').UserThemeConfig} */
     ({
       // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/home/social-card.jpg',
       navbar: {
         title: 'Notebook',
         logo: {
@@ -122,12 +122,6 @@ const config = {
             position: 'right',
           },
           {
-            type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
-            position: 'right',
-            label: 'Docusaurus',
-          },
-          {
             href: 'https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm',
             label: '《十五五规划纲要》',
             position: 'left',
@@ -138,33 +132,33 @@ const config = {
         style: 'light',
         links: [
           {
-            title: 'Docs',
+            title: '笔记',
             items: [
-              {
-                label: 'Tutorial',
-                to: 'docs/intro',
-              },
               {
                 label: 'Odoo',
-                to: 'docs/odoo',
+                to: '/docs/odoo/',
               },
               {
-                label: 'Project Management',
-                to: 'docs/project_manager',
+                label: '生成式 AI',
+                to: '/docs/GenAI/',
+              },
+              {
+                label: '项目管理',
+                to: '/docs/project_manager/',
               },
             ],
           },
           {
-            title: 'Contact us',
+            title: '联系',
             items: [
               {
-                label: 'Email: liusenyuan_09@163.com',
-                href: '/',
+                label: 'liusenyuan_09@163.com',
+                href: 'mailto:liusenyuan_09@163.com',
               },
             ],
           },
           {
-            title: 'More',
+            title: '更多',
             items: [
               {
                 label: 'GitHub',
