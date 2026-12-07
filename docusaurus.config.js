@@ -5,6 +5,7 @@
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
 import {themes as prismThemes} from 'prism-react-renderer';
+import officePreviewRemark from './src/plugins/officePreviewRemark.js';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -50,6 +51,8 @@ const config = {
             'https://github.com/LucasLiu09/LucasLiu09.github.io/blob/main',
           showLastUpdateAuthor: true,
           showLastUpdateTime: true,
+          // :::office 会在文档链接变成站点资源之后，再换成预览组件。
+          remarkPlugins: [officePreviewRemark],
         },
         blog: false,
 //        blog: {
