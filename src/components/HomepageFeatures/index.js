@@ -1,52 +1,37 @@
-import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
-const FeatureList = [
+const shelves = [
   {
-    title: 'Odoo ERP',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
-    description: (
-      <>
-        记录Odoo ERP系统的开发实践与深度优化，分享从模块定制、性能调优到系统集成的全流程解决方案。
-基于实际项目经验，总结可复用的代码模式与避坑指南，助力开发者与企业高效落地Odoo。
-      </>
-    ),
+    title: 'Odoo',
+    href: '/docs/odoo/',
+    text: '模型、视图、字段与 Web 客户端。',
   },
   {
-    title: '项目管理资质认证',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
-    description: (
-      <>
-        <p>* <code>CSPM</code></p>
-        <p>* <code>Project Management Professional (PMP)®</code></p>
-        <p>* <code>PRINCE2® Practitioner Certificate in Project Management</code></p>
-      </>
-    ),
+    title: 'Talk about AI',
+    href: '/docs/GenAI/',
+    text: '提示词，以及 AI 参与开发的流程。',
+  },
+  {
+    title: '项目管理',
+    href: '/docs/project_manager/',
+    text: 'PMP、CSPM、PRINCE2 与经验教训。',
   },
 ];
 
-function Feature({Svg, title, description}) {
-  return (
-    <div className={clsx('col col--6')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--left padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <div>{description}</div>
-      </div>
-    </div>
-  );
-}
-
 export default function HomepageFeatures() {
   return (
-    <section className={styles.features}>
-      <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+    <section className={styles.shelves}>
+      <div className={styles.inner}>
+        <div className={styles.grid}>
+          {shelves.map((shelf) => (
+            <Link key={shelf.href} className={styles.card} to={shelf.href}>
+              <Heading as="h3" className={styles.title}>
+                {shelf.title}
+              </Heading>
+              <p className={styles.text}>{shelf.text}</p>
+            </Link>
           ))}
         </div>
       </div>

@@ -1,23 +1,414 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
+.page {
+  background-color: #f7f3ec;
+  background-image: radial-gradient(ellipse at 12% 0%, rgba(196, 92, 46, 0.1), transparent 46%);
+}
 
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
+:global([data-theme='dark']) .page {
+  background-color: #141210;
+  background-image: radial-gradient(ellipse at 12% 0%, rgba(196, 92, 46, 0.18), transparent 48%);
+}
+
+.masthead {
+  padding: 4.25rem 1.5rem 1.25rem;
+}
+
+.mastheadInner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
+  gap: 2.5rem 3rem;
+  align-items: center;
+}
+
+.mark {
+  margin: 10px;
+  background: #fffcf8;
+  padding: 1.15rem 1.15rem 0.55rem;
+  border-radius: 2px;
+  outline: 1px solid rgba(154, 63, 34, 0.45);
+  outline-offset: 7px;
+  box-shadow: 0 18px 36px rgba(48, 36, 24, 0.06);
+}
+
+.mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:global([data-theme='dark']) .mark {
+  background: #f7f3ec;
+  outline-color: rgba(231, 160, 138, 0.55);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+}
+
+.title {
+  margin: 0 0 0.55rem;
+  font-family: Palatino, 'Palatino Linotype', 'Iowan Old Style', 'Songti SC', serif;
+  font-size: clamp(2.45rem, 4.2vw, 3.7rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.tagline::after {
+  content: '';
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  margin-top: 0.95rem;
+  background: #9a3f22;
+}
+
+:global([data-theme='dark']) .tagline::after {
+  background: #e7a08a;
+}
+
+.lead {
+  margin: 1.15rem 0 0;
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.15rem;
+  margin-top: 1.7rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.55rem 1.35rem;
+  border-radius: 2px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.primary {
+  background: #1c1917;
+  color: #f7f3ec;
+  box-shadow: 4px 4px 0 #9a3f22;
+}
+
+.primary:hover {
+  background: #2c2622;
+  color: #fff;
+  box-shadow: 4px 4px 0 #c45c2e;
+  text-decoration: none;
+}
+
+.secondary {
+  background: #fffcf8;
+  color: #1c1917;
+  box-shadow: inset 0 0 0 1px rgba(28, 25, 23, 0.22);
+}
+
+.secondary:hover {
+  color: #9a3f22;
+  box-shadow: inset 0 0 0 1px #9a3f22;
+  text-decoration: none;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid #9a3f22;
+  outline-offset: 3px;
+}
+
+:global([data-theme='dark']) .primary {
+  background: #f3efe6;
+  color: #1c1917;
+  box-shadow: 4px 4px 0 #9a3f22;
+}
+
+:global([data-theme='dark']) .primary:hover {
+  background: #fff;
+  color: #1c1917;
+  box-shadow: 4px 4px 0 #e7a08a;
+}
+
+:global([data-theme='dark']) .secondary {
+  background: transparent;
+  color: #f3efe6;
+  box-shadow: inset 0 0 0 1px rgba(243, 239, 230, 0.32);
+}
+
+:global([data-theme='dark']) .secondary:hover {
+  color: #e7a08a;
+  box-shadow: inset 0 0 0 1px #e7a08a;
+}
+
+.creds {
+  padding: 0.5rem 1.5rem 0.5rem;
+}
+
+.credsInner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(28, 25, 23, 0.12);
+}
+
+:global([data-theme='dark']) .credsInner {
+  border-top-color: rgba(243, 239, 230, 0.14);
+}
+
+.credsMore {
+  display: inline-block;
+  margin-top: 0.65rem;
+  color: #9a3f22;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.credsMore:hover {
+  color: #9a3f22;
+  text-decoration: underline;
+}
+
+:global([data-theme='dark']) .credsMore,
+:global([data-theme='dark']) .credsMore:hover {
+  color: #e7a08a;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.event {
   position: relative;
-  overflow: hidden;
+  min-width: 0;
+  padding-top: 1.35rem;
+}
+
+.event::before {
+  content: '';
+  position: absolute;
+  top: 0.28rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(28, 25, 23, 0.2);
+}
+
+.event::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.58rem;
+  height: 0.58rem;
+  border: 1.5px solid #9a3f22;
+  border-radius: 50%;
+  background: #f7f3ec;
+}
+
+:global([data-theme='dark']) .event::before {
+  background: rgba(243, 239, 230, 0.22);
+}
+
+:global([data-theme='dark']) .event::after {
+  border-color: #e7a08a;
+  background: #141210;
+}
+
+.eventLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-right: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.eventLink:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.eventLink time {
+  color: #9a3f22;
+  font-family: Palatino, 'Palatino Linotype', serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+.eventName {
+  font-weight: 600;
+}
+
+.eventLink:hover .eventName {
+  color: #9a3f22;
+}
+
+.eventDetail {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+:global([data-theme='dark']) .eventLink time,
+:global([data-theme='dark']) .eventLink:hover .eventName {
+  color: #e7a08a;
+}
+
+.start {
+  padding: 0.25rem 1.5rem 5rem;
+}
+
+.startInner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(28, 25, 23, 0.12);
+}
+
+:global([data-theme='dark']) .startInner {
+  border-top-color: rgba(243, 239, 230, 0.14);
+}
+
+.startTitle {
+  margin: 0.15rem 0 0;
+  font-family: Palatino, 'Palatino Linotype', 'Songti SC', serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.startList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: piece;
+}
+
+.startLink {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.35rem;
+  row-gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.startLink::before {
+  counter-increment: piece;
+  content: counter(piece, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: #9a3f22;
+  font-family: Palatino, 'Palatino Linotype', serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+}
+
+.startLink:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.startLink:hover .startName {
+  color: #9a3f22;
+}
+
+:global([data-theme='dark']) .startLink {
+  border-bottom-color: rgba(243, 239, 230, 0.12);
+}
+
+:global([data-theme='dark']) .startLink::before,
+:global([data-theme='dark']) .startLink:hover .startName {
+  color: #e7a08a;
+}
+
+.startName {
+  font-weight: 600;
+}
+
+.startNote {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
 @media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+  .masthead {
+    padding-top: 2rem;
   }
-}
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  .mastheadInner,
+  .credsInner,
+  .startInner {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+    margin-top: 0.2rem;
+  }
+
+  .event {
+    padding: 0 0 1.35rem 1.45rem;
+  }
+
+  .event::before {
+    top: 0.45rem;
+    bottom: 0;
+    left: 0.22rem;
+    width: 1px;
+    height: auto;
+    right: auto;
+  }
+
+  .event:last-child {
+    padding-bottom: 0;
+  }
+
+  .event:last-child::before {
+    bottom: auto;
+    height: 0;
+  }
+
+  .event::after {
+    top: 0.2rem;
+    left: 0;
+  }
+
+  .mark {
+    max-width: 460px;
+  }
 }
