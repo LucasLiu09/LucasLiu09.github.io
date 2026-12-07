@@ -1,34 +1,61 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * 文档区跟首页用同一套暖纸和朱砂。
+ * 主色阶按 Infima 的明度差从 #9a3f22 / #e7a08a 推出来，保证链接和按钮都过对比度。
  */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #7e86f7;
-  --ifm-color-primary-dark: #5b65f5;
-  --ifm-color-primary-darker: #4955f4;
-  --ifm-color-primary-darkest: #1523f0;
-  --ifm-color-primary-light: #a1a7f9;
-  --ifm-color-primary-lighter: #b3b7fa;
-  --ifm-color-primary-lightest: #e7e9fe;
+  --ifm-color-primary: #9a3f22;
+  --ifm-color-primary-dark: #8b391f;
+  --ifm-color-primary-darker: #84361d;
+  --ifm-color-primary-darkest: #6e2d18;
+  --ifm-color-primary-light: #a94525;
+  --ifm-color-primary-lighter: #b04827;
+  --ifm-color-primary-lightest: #c6512c;
+  --ifm-background-color: #f7f3ec;
+  --ifm-background-surface-color: #fffcf8;
+  --ifm-footer-background-color: #efe6d8;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(154, 63, 34, 0.12);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #7698fe;
-  --ifm-color-primary-dark: #517cfe;
-  --ifm-color-primary-darker: #3f6efe;
-  --ifm-color-primary-darkest: #0745fd;
-  --ifm-color-primary-light: #9bb4fe;
-  --ifm-color-primary-lighter: #adc2fe;
-  --ifm-color-primary-lightest: #e5ebff;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+html[data-theme='dark'] {
+  --ifm-color-primary: #e7a08a;
+  --ifm-color-primary-dark: #e4947b;
+  --ifm-color-primary-darker: #e28e74;
+  --ifm-color-primary-darkest: #de7c5d;
+  --ifm-color-primary-light: #eaac99;
+  --ifm-color-primary-lighter: #ecb2a0;
+  --ifm-color-primary-lightest: #f0c4b7;
+  --ifm-background-color: #141210;
+  --ifm-background-surface-color: #1c1917;
+  --ifm-footer-background-color: #1c1917;
+  --ifm-color-content: #f3efe6;
+  --ifm-navbar-background-color: #1c1917;
+  --docusaurus-highlighted-code-line-bg: rgba(231, 160, 138, 0.16);
 }
 
-code {
-  color: #ff7b00;
+/* 暗色导航自己写了背景，盖过上面的变量。 */
+html[data-theme='dark'] .navbar {
+  --ifm-navbar-background-color: #1c1917;
+}
+
+/* 暗色主按钮底是浅朱砂，字用墨色才看得清。 */
+html[data-theme='dark'] .button.button--primary:not(.button--outline),
+html[data-theme='dark'] .button--primary.button--outline:hover,
+html[data-theme='dark'] .button--primary.button--outline:active,
+html[data-theme='dark'] .button--primary.button--outline.button--active {
+  --ifm-button-color: #1c1917;
+}
+
+/* 只改行内代码。代码块交给 Prism，避免整段被染成一个颜色。 */
+:not(pre) > code {
+  color: #9a3f22;
+  background: #f3e6dc;
+  border-color: rgba(154, 63, 34, 0.18);
+}
+
+html[data-theme='dark'] :not(pre) > code {
+  color: #e7a08a;
+  background: rgba(231, 160, 138, 0.12);
+  border-color: rgba(231, 160, 138, 0.28);
 }

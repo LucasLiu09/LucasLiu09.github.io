@@ -175,8 +175,8 @@ const config = {
       },
       mermaid: {
         theme: {
-          light: 'default',
-          dark: 'dark',
+          light: 'base',
+          dark: 'base',
         },
         options: {
           // 默认字体不含中文，节点文字会缺字。
