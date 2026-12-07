@@ -7,11 +7,11 @@
  - create an ordered group of docs
  - render a sidebar for each doc of that group
  - provide next/previous navigation
-
+ *
  The sidebars can be generated from the filesystem, or explicitly defined here.
-
+ *
  Create as many sidebars as you want.
-
+ *
  @type {import('@docusaurus/plugin-content-docs').SidebarsConfig}
  */
 const sidebars = {
@@ -34,239 +34,297 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: '开发笔记',
+      label: '服务端',
       collapsible: true,
       collapsed: false,
-      link: {
-        type: 'generated-index',
-        title: '开发笔记',
-        description: '记录Odoo ERP系统的开发实践与深度优化，分享从模块定制、性能调优到系统集成的全流程解决方案。基于实际项目经验，总结可复用的代码模式与避坑指南，助力开发者与企业高效落地Odoo。',
-      },
       items: [
-        'odoo/dev_notes/built_in_function',
         {
           type: 'category',
-          label: '视图',
+          label: '模型与 ORM',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/models/constraints',
+            'odoo/dev_notes/models/onchange_set_context',
+            'odoo/dev_notes/models/many2one_domain_string_resolution',
+            'odoo/dev_notes/experiences/one2many_sequential_numbering',
+            'odoo/dev_notes/models/create_database_view',
+            'odoo/dev_notes/built_in_function',
+            'odoo/dev_notes/source_code_analysis/common/Odoo16_orm_flush',
+          ],
+        },
+        {
+          type: 'category',
+          label: '权限与登录',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/models/model_access',
+            'odoo/dev_notes/check_credentials',
+            'odoo/dev_notes/experiences/reset_password_issues',
+          ],
+        },
+        {
+          type: 'category',
+          label: '邮件与报表',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/models/model_email_template',
+            'odoo/dev_notes/experiences/qweb_build_email_v16',
+            'odoo/dev_notes/custom_module/ir_actions_report_docx',
+          ],
+        },
+        {
+          type: 'category',
+          label: '自动化与模型钩子',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/source_code_analysis/common/Odoo16_base_automation_analysis',
+            'odoo/dev_notes/source_code_analysis/common/Odoo16_register_hook_and_patch_method-analysis',
+            'odoo/dev_notes/source_code_analysis/common/Odoo16_register_hook_and_patch_method-extension',
+          ],
+        },
+        {
+          type: 'category',
+          label: '接口与数据库',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/xml_rpc',
+            'odoo/dev_notes/common/add_table_change_log',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Python',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/python_code_snippet',
+            'others/python_patterns',
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: '视图',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        {
+          type: 'category',
+          label: 'XML 与视图类型',
+          collapsible: true,
+          collapsed: true,
           items: [
             'odoo/dev_notes/views/kanban_view',
             'odoo/dev_notes/views/search_view',
             'odoo/dev_notes/views/view_and_xml_restrictions',
             'odoo/dev_notes/views/create_a_new_view_v17',
-          ]
+          ],
         },
         {
           type: 'category',
-          label: '模型',
+          label: '表单',
+          collapsible: true,
+          collapsed: true,
           items: [
-            'odoo/dev_notes/models/model_email_template',
-            'odoo/dev_notes/models/constraints',
-            'odoo/dev_notes/models/create_database_view',
-            'odoo/dev_notes/models/onchange_set_context',
-            'odoo/dev_notes/models/model_access',
-            'odoo/dev_notes/models/many2one_domain_string_resolution',
-          ]
+            'odoo/dev_notes/front-end/views/form_view_usage',
+            'odoo/dev_notes/front-end/views/form_view_do_not_auto_save',
+            'odoo/dev_notes/front-end/views/form_view_record_readonly_domain_thinking_v16',
+            'odoo/dev_notes/front-end/views/disable_for_view_useEffect_v16',
+            'odoo/dev_notes/front-end/widget/toggle_record',
+          ],
         },
         {
           type: 'category',
-          label: 'Odoo原生解析',
+          label: '列表与图表',
+          collapsible: true,
+          collapsed: true,
           items: [
-            {
-                type: 'category',
-                label: 'Fields',
-                items: [
-                    'odoo/dev_notes/source_code_analysis/fields/file_handler',
-                    'odoo/dev_notes/source_code_analysis/fields/binary_field_analysis',
-                    'odoo/dev_notes/source_code_analysis/fields/selection_field_analysis',
-                    'odoo/dev_notes/source_code_analysis/fields/x2many_field_analysis',
-                    'odoo/dev_notes/source_code_analysis/fields/preloadedData',
-                    'odoo/dev_notes/source_code_analysis/fields/string_fields_translation',
-                ]
-            },
-            {
-                type: 'category',
-                label: 'Views',
-                items: [
-                    'odoo/dev_notes/source_code_analysis/views/list_renderer_analysis',
-                    'odoo/dev_notes/source_code_analysis/views/list_view_open_record_dynamic',
-                    'odoo/dev_notes/source_code_analysis/views/form_controller_analysis',
-                    'odoo/dev_notes/source_code_analysis/views/form_renderer_analysis',
-                    'odoo/dev_notes/source_code_analysis/views/views_binding_actions',
-                    'odoo/dev_notes/source_code_analysis/common/basic_relational_model_analysis',
-                ]
-             },
-             {
-                type: 'category',
-                label: 'Components',
-                items: [
-                    'odoo/dev_notes/source_code_analysis/components/component',
-                    'odoo/dev_notes/source_code_analysis/components/action_menus_analyze',
-                    'odoo/dev_notes/source_code_analysis/components/onWillUpdateProps',
-                    'odoo/dev_notes/source_code_analysis/components/breadcrumb_analyze',
-                    'odoo/dev_notes/source_code_analysis/components/search_panel_analysis',
-                    'odoo/dev_notes/owl_dropdown',
-                    'odoo/dev_notes/owl_dialog',
-                ]
-             },
-             {
-                type: 'category',
-                label: 'Utils',
-                items: [
-                    'odoo/dev_notes/source_code_analysis/utils/web_concurrency',
-                    'odoo/dev_notes/source_code_analysis/utils/utils_search_fuzzyLookup',
-                    'odoo/dev_notes/source_code_analysis/utils/owl_useSortable',
-                ]
-              },
-            {
-                type: 'category',
-                label: 'Common',
-                items: [
-                    'odoo/dev_notes/source_code_analysis/common/Odoo16_owl_registry_analysis_1',
-                    'odoo/dev_notes/source_code_analysis/common/Odoo16_base_automation_analysis',
-                    'odoo/dev_notes/source_code_analysis/common/Odoo16_register_hook_and_patch_method-analysis',
-                    'odoo/dev_notes/source_code_analysis/common/Odoo16_register_hook_and_patch_method-extension',
-                    'odoo/dev_notes/source_code_analysis/common/Odoo16_orm_flush',
-                    'odoo/dev_notes/source_code_analysis/common/Odoo16_orm_call_and_silent', 
-                ]
-              },
-            'odoo/dev_notes/check_credentials',
-            'odoo/dev_notes/xml_rpc',
+            'odoo/dev_notes/front-end/views/list_view_extension',
+            'odoo/dev_notes/front-end/views/list_renderer_columns_sortable',
+            'odoo/dev_notes/front-end/views/listview_select_same_group_records',
+            'odoo/dev_notes/front-end/views/x2many_treeview_unlink_button_position',
+            'odoo/dev_notes/front-end/views/lazy_relation_model',
+            'odoo/dev_notes/front-end/views/graph_view_extension',
+          ],
+        },
+        {
+          type: 'category',
+          label: '源码解析',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/source_code_analysis/views/form_controller_analysis',
+            'odoo/dev_notes/source_code_analysis/views/form_renderer_analysis',
+            'odoo/dev_notes/source_code_analysis/views/list_renderer_analysis',
+            'odoo/dev_notes/source_code_analysis/views/list_view_open_record_dynamic',
+            'odoo/dev_notes/source_code_analysis/views/views_binding_actions',
+            'odoo/dev_notes/source_code_analysis/components/action_menus_analyze',
+            'odoo/dev_notes/source_code_analysis/components/search_panel_analysis',
+            'odoo/dev_notes/source_code_analysis/common/basic_relational_model_analysis',
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: '字段',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        {
+          type: 'category',
+          label: '开发与扩展',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/front-end/fields/field_component_dev_guide',
+            'odoo/dev_notes/front-end/fields/char_field_extension',
+            'odoo/dev_notes/front-end/fields/integer_field_extend',
+            'odoo/dev_notes/front-end/fields/float_field_extend',
+            'odoo/dev_notes/front-end/fields/boolean_field_extension',
+            'odoo/dev_notes/front-end/fields/selection_field_extension',
+            'odoo/dev_notes/front-end/fields/binary_field_extension',
+            'odoo/dev_notes/front-end/fields/many2many_field_extension',
+            'odoo/dev_notes/front-end/fields/m2m_binary_field_extension',
+            'odoo/dev_notes/front-end/fields/x2many_field_extend',
+            'odoo/dev_notes/x2many_list_export_all',
+            'odoo/dev_notes/front-end/owl_record_filter',
+            'odoo/dev_notes/experiences/picture_quality_issues',
+          ],
+        },
+        {
+          type: 'category',
+          label: '源码解析',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/source_code_analysis/fields/selection_field_analysis',
+            'odoo/dev_notes/source_code_analysis/fields/binary_field_analysis',
+            'odoo/dev_notes/source_code_analysis/fields/x2many_field_analysis',
+            'odoo/dev_notes/source_code_analysis/fields/file_handler',
+            'odoo/dev_notes/source_code_analysis/fields/preloadedData',
+            'odoo/dev_notes/source_code_analysis/fields/string_fields_translation',
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'OWL 与 Web 客户端',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        {
+          type: 'category',
+          label: 'OWL',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/source_code_analysis/components/component',
+            'odoo/dev_notes/front-end/some_owl_usages',
+            'odoo/dev_notes/source_code_analysis/components/onWillUpdateProps',
+            'odoo/dev_notes/front-end/owl_patch',
+            'odoo/dev_notes/front-end/owl_custom_page_simple',
+            'odoo/dev_notes/front-end/owl_use_external_libraries',
+          ],
+        },
+        {
+          type: 'category',
+          label: '对话框与下拉',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/owl_dialog',
+            'odoo/dev_notes/front-end/owl_create_dialog',
+            'odoo/dev_notes/front-end/owl_confirmation_dialog_with_input',
+            'odoo/dev_notes/owl_dropdown',
+          ],
+        },
+        {
+          type: 'category',
+          label: '界面组件',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'odoo/dev_notes/source_code_analysis/components/breadcrumb_analyze',
+            'odoo/dev_notes/custom_module/web_breadcrumb_back',
             'odoo/dev_notes/command_palette',
-            'odoo/dev_notes/file_viewer_v17', 
-            'odoo/dev_notes/source_code_analysis/common/addons_web_file_list',
-          ]
-        },
-        {
-          type: 'category',
-          label: '前端',
-          items: [
-           {
-             type: 'category',
-             label: 'OWL',
-             items: [
-                'odoo/dev_notes/front-end/some_owl_usages',
-                'odoo/dev_notes/front-end/owl_custom_page_simple',
-                'odoo/dev_notes/front-end/owl_patch',
-                'odoo/dev_notes/front-end/owl_create_dialog',
-                'odoo/dev_notes/front-end/owl_use_external_libraries',
-                'odoo/dev_notes/front-end/owl_confirmation_dialog_with_input',
-                'odoo/dev_notes/front-end/owl_record_filter',
-             ]
-           },
-           {
-             type: 'category',
-             label: 'Views',
-             items: [
-                'odoo/dev_notes/front-end/views/form_view_usage',
-                'odoo/dev_notes/front-end/views/list_view_extension',
-                'odoo/dev_notes/front-end/views/list_renderer_columns_sortable',
-                'odoo/dev_notes/front-end/views/x2many_treeview_unlink_button_position',
-                'odoo/dev_notes/front-end/views/listview_select_same_group_records',
-                'odoo/dev_notes/front-end/views/lazy_relation_model',
-                'odoo/dev_notes/front-end/views/form_view_do_not_auto_save',
-                'odoo/dev_notes/front-end/views/disable_for_view_useEffect_v16',
-                'odoo/dev_notes/front-end/views/form_view_record_readonly_domain_thinking_v16',
-                'odoo/dev_notes/front-end/views/graph_view_extension',
-             ]
-           },
-           {
-             type: 'category',
-             label: 'Fields',
-             items: [
-                'odoo/dev_notes/front-end/fields/field_component_dev_guide',
-                'odoo/dev_notes/front-end/fields/integer_field_extend',
-                'odoo/dev_notes/front-end/fields/float_field_extend',
-                'odoo/dev_notes/front-end/fields/char_field_extension',
-                'odoo/dev_notes/front-end/fields/boolean_field_extension',
-                'odoo/dev_notes/front-end/fields/selection_field_extension',
-                'odoo/dev_notes/front-end/fields/binary_field_extension',
-                'odoo/dev_notes/front-end/fields/x2many_field_extend',
-                'odoo/dev_notes/front-end/fields/many2many_field_extension',
-                'odoo/dev_notes/front-end/fields/m2m_binary_field_extension',
-             ]
-            },
-            {
-             type: 'category',
-             label: 'Widget',
-             items: [
-                'odoo/dev_notes/front-end/widget/toggle_record',
-             ]
-            },
-             {
-             type: 'category',
-             label: 'Service',
-             items: [
-                'odoo/dev_notes/front-end/service/odoo_services',
-                'odoo/dev_notes/front-end/service/create_new_service',
-                'odoo/dev_notes/front-end/service/create_simple_mail_service',
-              ]
-             },
-             {
-             type: 'category',
-             label: 'Other',
-             items: [
-                'odoo/dev_notes/front-end/some_frontend_usage',
-              ]
-              },
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Custom Module/Component',
-          items: [
+            'odoo/dev_notes/file_viewer_v17',
             'odoo/dev_notes/simplest_systray',
             'odoo/dev_notes/systray_quick_menu',
-            'odoo/dev_notes/x2many_list_export_all',
-            'odoo/dev_notes/custom_module/ir_actions_report_docx',
             'odoo/dev_notes/custom_module/custom_popover_widget',
             'odoo/dev_notes/custom_module/file_preview_by_kkfile',
-            'odoo/dev_notes/custom_module/web_breadcrumb_back',
-          ]
+          ],
         },
         {
           type: 'category',
-          label: '第三方集成',
+          label: 'Service',
+          collapsible: true,
+          collapsed: true,
           items: [
-            'odoo/dev_notes/third_party_integration/leaflet',
-            'odoo/dev_notes/third_party_integration/sortableJS',
-            'odoo/dev_notes/third_party_integration/sortableJS_odoo',
-          ]
-         },
+            'odoo/dev_notes/front-end/service/odoo_services',
+            'odoo/dev_notes/front-end/service/create_new_service',
+            'odoo/dev_notes/front-end/service/create_simple_mail_service',
+            'odoo/dev_notes/source_code_analysis/common/Odoo16_orm_call_and_silent',
+          ],
+        },
         {
           type: 'category',
-          label: '一些经验',
+          label: '前端机制与清单',
+          collapsible: true,
+          collapsed: true,
           items: [
-            'odoo/dev_notes/experiences/picture_quality_issues',
-            'odoo/dev_notes/experiences/reset_password_issues',
-            'odoo/dev_notes/experiences/one2many_sequential_numbering',
-            'odoo/dev_notes/experiences/qweb_build_email_v16',
-          ]
-         },
-        {
-          type: 'category',
-          label: '版本升级',
-          items: [
-            'odoo/dev_notes/migration/odoo18_to_odoo20_dev_migration',
-          ]
-         },
-        'odoo/dev_notes/experiences/odoo_modules',
+            'odoo/dev_notes/source_code_analysis/common/Odoo16_owl_registry_analysis_1',
+            'odoo/dev_notes/source_code_analysis/utils/web_concurrency',
+            'odoo/dev_notes/source_code_analysis/utils/utils_search_fuzzyLookup',
+            'odoo/dev_notes/source_code_analysis/utils/owl_useSortable',
+            'odoo/dev_notes/source_code_analysis/common/addons_web_file_list',
+            'odoo/dev_notes/front-end/some_frontend_usage',
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: '第三方集成',
+      collapsible: true,
+      collapsed: true,
+      items: [
+        'odoo/dev_notes/third_party_integration/leaflet',
+        'odoo/dev_notes/third_party_integration/sortableJS',
+        'odoo/dev_notes/third_party_integration/sortableJS_odoo',
+      ],
+    },
+    {
+      type: 'category',
+      label: '翻译、性能与升级',
+      collapsible: true,
+      collapsed: true,
+      items: [
         'odoo/dev_notes/translate',
-        'odoo/dev_notes/code_quick_reference_table',
         'odoo/dev_notes/common/performance_optimization',
         'odoo/dev_notes/common/odoo_locust_stress_test',
-        'odoo/dev_notes/common/add_table_change_log',
-        'odoo/dev_notes/python_code_snippet',
-        'others/python_patterns',
-        {
-          type: 'category',
-          label: 'Git',
-          items: [
-            'others/git_commit_message',
-            'others/git_commands',
-          ]
-         },
-        
-      ]
-    }
+        'odoo/dev_notes/migration/odoo18_to_odoo20_dev_migration',
+        'odoo/dev_notes/code_quick_reference_table',
+        'odoo/dev_notes/experiences/odoo_modules',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Git',
+      collapsible: true,
+      collapsed: true,
+      items: [
+        'others/git_commit_message',
+        'others/git_commands',
+      ],
+    },
   ],
 
   projectManagerSidebar: [{type: 'autogenerated', dirName: 'project_manager'}],
