@@ -1,7 +1,7 @@
 ---
-title: Boolean Field 扩展
+title: Boolean
 description: Boolean Field 扩展
-sidebar_label: Boolean Field 扩展
+sidebar_label: Boolean
 keyword:
   - odoo
   - odoo development
@@ -11,7 +11,7 @@ last_update:
   date: 2025/12/1
   author: Lucas
 ---
-# Boolean Field
+# Boolean
 
 :::info[Note]
 对Boolean字段进行一些功能扩展

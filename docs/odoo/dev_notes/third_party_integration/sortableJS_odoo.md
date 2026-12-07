@@ -1,7 +1,7 @@
 ---
-title: SortableJS-Odoo组件开发
+title: SortableJS 接入
 description: SortableJS-Odoo组件开发
-sidebar_label: SortableJS-Odoo组件开发
+sidebar_label: SortableJS 接入
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# SortableJS 在 Odoo 组件开发（OWL）中的集成指南
+# SortableJS 接入
 
 :::tip[备注]
 本文面向 Odoo Web（OWL）组件开发，讲清楚如何把 SortableJS 安全、稳定地集成进组件，实现“列表拖拽排序”，并在拖拽结束后把新顺序同步回 Odoo 的响应式状态（state）或通过回调交给外层处理。

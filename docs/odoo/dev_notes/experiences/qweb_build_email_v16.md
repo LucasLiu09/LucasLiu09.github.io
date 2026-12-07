@@ -14,7 +14,7 @@ last_update:
 Odoo 16 用 QWeb 构造邮件
 :::
 
-# Odoo 16 用 QWeb 构造邮件
+# QWeb 构造邮件
 
 本文是一份 Odoo 16 开发指南，说明如何在自定义模块里用 QWeb 模板生成邮件 HTML，并通过 `mail.mail` 发出。读完可以独立完成三件事：在数据文件里声明邮件模板、用 `ir.qweb._render()` 填入业务数据、创建并发送邮件。
 

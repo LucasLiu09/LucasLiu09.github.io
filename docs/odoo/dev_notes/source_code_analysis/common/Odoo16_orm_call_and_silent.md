@@ -1,5 +1,5 @@
 ---
-title: Odoo 16 orm.call 与 silent.call 源码解析
+title: orm.call / silent.call
 description: Odoo 16 前端 ORM 服务中 call 与 silent.call 的实现、加载指示器关系，以及表单 onchange、Domain 计数等实际场景。
 sidebar_label: orm.call / silent.call
 keyword:
@@ -15,7 +15,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo 16 orm.call 与 silent.call
+# orm.call / silent.call
 
 `env.services.orm` 是前端调用 Python 模型方法的标准入口。`call` 与 `silent.call` 走同一条 RPC，请求体、路由、权限检查都相同。`silent` 只让这次请求不计入界面上的加载指示器和全屏遮罩。
 

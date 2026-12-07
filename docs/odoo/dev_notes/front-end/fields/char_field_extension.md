@@ -1,7 +1,7 @@
 ---
-title: Char Field 扩展
+title: Char
 description: Char Field 扩展
-sidebar_label: Char Field 扩展
+sidebar_label: Char
 keyword:
   - odoo
   - odoo development
@@ -11,7 +11,7 @@ last_update:
   date: 2025/12/1
   author: Lucas
 ---
-# Char field扩展
+# Char
 
 :::info[Note]
 对Char字段进行一些功能扩展

@@ -1,7 +1,7 @@
 ---
-title: Web模块导出类与函数清单(Odoo16)
+title: Web 导出清单
 description: Web模块导出类与函数清单(Odoo16)
-sidebar_label: Web模块导出类与函数清单(Odoo16)
+sidebar_label: Web 导出清单
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo 16.0 Web 模块导出类与函数全量扫描报告 (按详细目录归类)
+# Web 导出清单
 
 :::tip[备注]
 本文由AI生成+人工校正。

@@ -1,7 +1,7 @@
 ---
-title: 文件预览 - fileViewer(Odoo17、18)
+title: FileViewer
 description: fileViewer(Odoo17、18)
-sidebar_label: 文件预览 - fileViewer(Odoo17、18)
+sidebar_label: FileViewer
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# 文件预览 - fileViewer(Odoo17、18)
+# FileViewer
 
 :::info[Note]
 Odoo17、18 原生组件`FileViewer`，支持预览图片、视频、音频、pdf、txt等文件。

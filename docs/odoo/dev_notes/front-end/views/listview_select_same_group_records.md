@@ -1,7 +1,7 @@
 ---
-title: List View select same group records(Odoo16)
+title: 勾选同组记录
 description: List View select same group records(Odoo16)
-sidebar_label: List视图Checkbox选择同组记录
+sidebar_label: 勾选同组记录
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# List视图Checkbox选择同组记录(Odoo16)
+# 勾选同组记录
 
 :::info[Note]
 通过js_class绑定ListView, 实现List视图点击Checkbox同时选择/取消同组记录

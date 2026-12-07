@@ -1,7 +1,7 @@
 ---
-title: use External Libraries in odoo using OWL Javascript Framework
+title: OWL 使用外部库
 description: use External Libraries in odoo using OWL Javascript Framework
-sidebar_label: Use external libraries
+sidebar_label: 使用外部库
 keywords:
 - odoo
 - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# use External Libraries in odoo using OWL Javascript Framework
+# OWL 使用外部库
 
 :::info[Note]
 基于OWL框架使用第三方库。

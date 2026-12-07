@@ -1,13 +1,13 @@
 ---
-title: Odoo 16 _register_hook 与 _patch_method 源码解析
-sidebar_label: _register_hook / _patch_method
+title: 模型钩子
+sidebar_label: 模型钩子
 description: Odoo 16 原生 registry hook 与方法 monkey-patch 的机制、调用时机、类层级和可逆性。
 tags:
     - odoo
     - odoo development
 ---
 
-# Odoo 16 _register_hook 与 _patch_method 源码解析
+# 模型钩子
 
 :::info[说明]
 Odoo 16 原生 `_register_hook`、`_unregister_hook`、`_patch_method`、`_revert_method` 源码解析。

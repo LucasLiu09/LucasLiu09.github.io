@@ -1,7 +1,7 @@
 ---
-title: many2many Field 扩展
+title: Many2many
 description: many2many Field 扩展
-sidebar_label: many2many Field 扩展
+sidebar_label: Many2many
 keyword:
   - odoo
   - odoo development
@@ -12,7 +12,7 @@ last_update:
   author: Lucas
 ---
 
-# many2many field扩展
+# Many2many
 
 :::info[Note]
 对many2many字段进行一些功能扩展

@@ -1,7 +1,7 @@
 ---
-title: Odoo 18 到 Odoo 20 开发迁移
+title: 18 到 20 迁移
 description: 对照 18.0 与 20.0 源码，说明 OWL、模型公共方法和前端视图 template 的差异，以及自定义模块的改法
-sidebar_label: Odoo 18 到 20 开发迁移
+sidebar_label: 18 到 20 迁移
 keyword:
   - odoo
   - odoo18
@@ -16,7 +16,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo 18 到 Odoo 20 开发迁移
+# 18 到 20 迁移
 
 > 文档由 AI 生成
 

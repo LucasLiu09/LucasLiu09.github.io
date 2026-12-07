@@ -1,5 +1,5 @@
 ---
-title: Odoo 16 FormRenderer 源码解析
+title: FormRenderer
 sidebar_label: FormRenderer
 description: Odoo 16 Web 表单视图 FormRenderer（基于 useViewCompiler/FormCompiler 的编译渲染链路，含 Field/ViewButton/Notebook 与 FormController 的回调协作）源码梳理。
 tags:
@@ -8,7 +8,7 @@ tags:
 slug: /odoo16/web/form/form-renderer
 ---
 
-# Odoo 16 FormRenderer 源码解析
+# FormRenderer
 
 :::tip
 本文由AI生成+人工校正。

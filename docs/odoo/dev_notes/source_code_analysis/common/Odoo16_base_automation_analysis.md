@@ -1,5 +1,5 @@
 ---
-title: Odoo 16 base_automation 源码解析
+title: base_automation
 sidebar_label: base_automation
 description: 从资深开发视角梳理 Automated Action 的触发层、hook 补丁、预/后置 Domain 与定时窗口。
 keyword:
@@ -8,7 +8,7 @@ keyword:
 tags: [odoo]
 ---
 
-# Odoo 16 base_automation 源码解析
+# base_automation
 
 :::info[说明]
 模块路径：`addons/base_automation`。本文只讲机制与踩坑，不逐行复述字段 compute。

@@ -1,7 +1,7 @@
 ---
-title: X2ManyField解析(Odoo16)
+title: X2ManyField
 description: X2ManyField解析(Odoo16)
-sidebar_label: X2ManyField解析(Odoo16)
+sidebar_label: X2ManyField
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo 16 X2ManyField 组件详细解析报告
+# X2ManyField
 
 :::tip[备注]
 本文由AI生成+人工校正。

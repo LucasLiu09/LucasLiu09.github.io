@@ -1,7 +1,7 @@
 ---
-title: Binary Field 扩展
+title: Binary
 description: Binary Field 扩展
-sidebar_label: Binary Field 扩展
+sidebar_label: Binary
 keyword:
   - odoo
   - odoo development
@@ -11,7 +11,7 @@ last_update:
   date: 2025/11/20
   author: Lucas
 ---
-# Binary Field扩展
+# Binary
 
 :::info[Note]
 对Binary字段进行一些功能扩展

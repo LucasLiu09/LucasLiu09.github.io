@@ -1,7 +1,7 @@
 ---
-title: Selection Field 扩展
+title: Selection
 description: Selection Field 扩展
-sidebar_label: Selection Field 扩展
+sidebar_label: Selection
 keyword:
   - odoo
   - odoo development
@@ -11,7 +11,7 @@ last_update:
   date: 2026/02/05
   author: Lucas
 ---
-# Selection field扩展
+# Selection
 
 :::info[Note]
 对Selection字段进行一些功能扩展

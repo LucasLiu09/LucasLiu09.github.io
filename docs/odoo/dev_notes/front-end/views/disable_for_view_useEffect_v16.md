@@ -1,7 +1,7 @@
 ---
-title: disable form view - useEffect(Odoo16)
+title: 禁用表单编辑
 description: disable form view - useEffect(Odoo16)
-sidebar_label: disable form view - useEffect(Odoo16)
+sidebar_label: 禁用表单编辑
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# disable form view - useEffect(Odoo16)
+# 禁用表单编辑
 
 :::info[Note]
 修改FormController，根据自定义逻辑禁止Form View编辑。

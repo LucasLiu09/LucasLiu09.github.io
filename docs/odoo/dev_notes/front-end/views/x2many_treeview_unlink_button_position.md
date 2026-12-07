@@ -1,7 +1,7 @@
 ---
-title: x2many列表的删除按钮🗑️移到左侧(Odoo16)
+title: 删除按钮靠左
 description: x2many列表的删除按钮🗑️移到左侧(Odoo16)
-sidebar_label: x2many列表的删除按钮🗑️移到左侧
+sidebar_label: 删除按钮靠左
 keywords:
 - odoo
 - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-#  将x2many列表的删除按钮🗑️移到左侧(Odoo16)
+# 删除按钮靠左
 
 :::info[Note]
 背景：由于部分FormView中的明细行的列过多，导致每次删除数据都需要拖动到最后面才可删除，使用不便。

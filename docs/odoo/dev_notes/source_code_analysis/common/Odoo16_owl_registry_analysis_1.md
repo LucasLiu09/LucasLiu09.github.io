@@ -1,5 +1,5 @@
 ---
-title: Odoo 16 OWL Registry 机制
+title: OWL Registry
 sidebar_label: OWL Registry
 description: Odoo 16 前端 Registry 的结构、注册方式、覆盖规则，以及 display_notification 实例。
 tags:

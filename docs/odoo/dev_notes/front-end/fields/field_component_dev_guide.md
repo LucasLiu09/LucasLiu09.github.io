@@ -1,7 +1,7 @@
 ---
-title: OWL Field组件开发指南(Odoo16)
+title: Field 开发指南
 description: OWL Field组件开发指南(Odoo16)
-sidebar_label: OWL Field组件开发指南(Odoo16)
+sidebar_label: Field 开发指南
 keyword:
   - odoo
   - odoo development
@@ -9,7 +9,7 @@ tags:
   - odoo
 ---
 
-# Odoo 16 OWL Field 组件开发指南
+# Field 开发指南
 
 在 Odoo 16 中，Field 组件基于 **OWL 2 (Odoo Web Library)** 框架构建。与旧版本不同，现在的字段开发更贴近现代前端框架的组件化模式。
 

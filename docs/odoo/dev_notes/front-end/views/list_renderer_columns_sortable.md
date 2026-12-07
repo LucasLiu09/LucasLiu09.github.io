@@ -1,7 +1,7 @@
 ---
-title: ListRenderer可自定义显示及顺序
+title: 列显示与顺序
 description: ListRenderer可自定义显示及顺序
-sidebar_label: ListRenderer可自定义显示及顺序
+sidebar_label: 列显示与顺序
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# ListRenderer可自定义显示及顺序
+# 列显示与顺序
 
 :::tip
 

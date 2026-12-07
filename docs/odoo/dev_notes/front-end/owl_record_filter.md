@@ -1,7 +1,7 @@
 ---
-title: 在Qweb中使用m2x选择模型数据(odoo16)
+title: QWeb 选择 Many2one
 description: 在Qweb中使用m2x选择模型数据(odoo16)
-sidebar_label: 在Qweb中使用m2x选择模型数据
+sidebar_label: QWeb 选择 Many2one
 keywords:
 - odoo
 - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# 在Qweb中使用m2x选择模型数据(odoo16)
+# QWeb 选择 Many2one
 
 :::info[Note]
 基于原生的`Many2XAutocomplete`组件，实现在OWL中使用`many2one`字段的模型数据选择。

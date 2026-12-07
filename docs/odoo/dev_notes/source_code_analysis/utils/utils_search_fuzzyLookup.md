@@ -1,7 +1,7 @@
 ---
-title: utils search - fuzzyLookup
+title: fuzzyLookup
 description: 列表查询
-sidebar_label: utils search - fuzzyLookup
+sidebar_label: fuzzyLookup
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# utils search - fuzzyLookup
+# fuzzyLookup
 
 :::info[Note]
 Return a list of things that matches a pattern, ordered by their 'score' (higher score first). 

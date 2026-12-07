@@ -1,7 +1,7 @@
 ---
-title: preloadedData 预加载机制(Odoo16)
+title: preloadedData
 description: preloadedData 预加载机制(Odoo16)
-sidebar_label: preloadedData 预加载机制(Odoo16)
+sidebar_label: preloadedData
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# preloadedData 预加载机制（Odoo 16 Web）
+# preloadedData
 
 :::info
 原理、触发时机与自定义编写指南

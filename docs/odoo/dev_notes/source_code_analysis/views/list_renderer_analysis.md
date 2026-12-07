@@ -1,7 +1,7 @@
 ---
-title: ListRenderer分析文档
+title: ListRenderer
 description: ListRenderer分析文档(Odoo16)
-sidebar_label: ListRenderer分析文档
+sidebar_label: ListRenderer
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo 16.0 ListRenderer 技术分析文档
+# ListRenderer
 
 :::tip[备注]
 本文由AI生成+人工校正。

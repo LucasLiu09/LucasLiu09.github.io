@@ -1,7 +1,7 @@
 ---
-title: 调用kkfileview实现文档在线预览
+title: kkfileview 预览
 description: 调用kkfileview实现文档在线预览
-sidebar_label: 调用kkfileview实现文档在线预览
+sidebar_label: kkfileview 预览
 keyword:
   - odoo
   - odoo development
@@ -11,7 +11,7 @@ last_update:
   date: 2025/12/3
   author: Lucas
 ---
-# 调用kkfileview实现文档在线预览
+# kkfileview 预览
 
 :::info[Note]
 odoo调用**kkfileview**实现文档在线预览功能，为用户提供了更加便捷和高效的文档管理和浏览方式，增强了odoo系统的用户体验和功能扩展性。

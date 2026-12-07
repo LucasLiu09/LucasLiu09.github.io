@@ -1,7 +1,7 @@
 ---
-title: Odoo压力测试实践指南(Locust)
+title: Locust 压力测试
 description: Odoo压力测试实践指南(Locust)
-sidebar_label: Odoo压力测试实践指南(Locust)
+sidebar_label: Locust 压力测试
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo压力测试实践指南(Locust)
+# Locust 压力测试
 
 ## 📋 目录
 

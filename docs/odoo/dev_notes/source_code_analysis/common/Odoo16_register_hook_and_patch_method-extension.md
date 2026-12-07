@@ -1,13 +1,13 @@
 ---
-title: 基于 _register_hook 与 _patch_method 的功能扩展
-sidebar_label: _register_hook / _patch_method 扩展
+title: 钩子扩展
+sidebar_label: 钩子扩展
 description: 说明 Odoo 16 用 registry hook 与方法 patch 能做哪些扩展，并给出可对照的代码示例。
 tags:
     - odoo
     - odoo development
 ---
 
-# 基于 _register_hook 与 _patch_method 的功能扩展
+# 钩子扩展
 
 :::info[说明]
 本文接 `Odoo16-_register_hook与_patch_method-源码解析.md`，只讨论“能做成什么”和“代码怎么写”。机制细节以那一篇为准。

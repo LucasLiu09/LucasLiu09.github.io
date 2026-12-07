@@ -1,7 +1,7 @@
 ---
-title: custom_popover_widget
+title: 自定义 Popover
 description: 自定义Popover提示，可以固定提示语或从后端返回提示语。
-sidebar_label: custom_popover_widget
+sidebar_label: 自定义 Popover
 keyword:
   - odoo
   - odoo development
@@ -12,7 +12,7 @@ last_update:
   author: Lucas
 ---
 
-# custom_popover_widget
+# 自定义 Popover
 
 :::info[Note]
 自定义Popover提示，可以固定提示语或从后端返回提示语。（在FormView可根据自定义设置在请求后端获取信息前保存Record）

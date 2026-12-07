@@ -1,7 +1,7 @@
 ---
-title: OWL - Create a new Dialog
+title: 新建 Dialog
 description: 创建一个新的Dialog弹窗
-sidebar_label: Create a new Dialog
+sidebar_label: 新建 Dialog
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# 创建一个新的Dialog
+# 新建 Dialog
 
 :::info[Note]
 从0开始创建一个新的Dialog弹窗

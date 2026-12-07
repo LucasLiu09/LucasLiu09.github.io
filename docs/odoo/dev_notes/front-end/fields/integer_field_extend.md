@@ -1,7 +1,7 @@
 ---
-title: Integer Field扩展
+title: Integer
 description: Integer Field扩展
-sidebar_label: Integer Field扩展
+sidebar_label: Integer
 keyword:
   - odoo
   - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# Integer Field扩展
+# Integer
 
 :::info[Note]
 对Integer Field进行功能扩展

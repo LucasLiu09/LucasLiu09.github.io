@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo16 OWL onWillUpdateProps 解析
+# onWillUpdateProps
 
 :::info
 本文由AI生成+人工校正。

@@ -1,7 +1,7 @@
 ---
-title: X2ManyField list export all data
+title: X2Many 导出
 description: X2ManyField list export all data
-sidebar_label: X2ManyField导出excel
+sidebar_label: X2Many 导出
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# X2ManyField list export all data
+# X2Many 导出
 
 :::info[Note]
 X2ManyField list export all data

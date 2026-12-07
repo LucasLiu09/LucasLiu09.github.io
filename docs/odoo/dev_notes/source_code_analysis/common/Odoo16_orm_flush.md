@@ -1,7 +1,7 @@
 ---
-title: ORM flush 用法(Odoo16)
+title: ORM flush
 description: Odoo 16 中 flush_model、flush_recordset、flush_all 的用途与用法
-sidebar_label: ORM flush 用法(Odoo16)
+sidebar_label: ORM flush
 keyword:
     - odoo
     - odoo development
@@ -14,7 +14,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo 16 ORM flush 用法
+# ORM flush
 
 `flush` 把还停在内存里的字段修改和待计算的存储字段写进数据库。业务代码里多数 ORM 读写会自动完成这一步；需要手写的场合，是紧接着用 SQL 去读刚刚在 Python 里改过的列。
 

@@ -1,7 +1,7 @@
 ---
-title: 元素可拖拽 - useSortable
+title: useSortable
 description: 将元素设置为可拖拽
-sidebar_label: 元素可拖拽 - useSortable
+sidebar_label: useSortable
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# 元素可拖拽 - useSortable
+# useSortable
 
 :::info[Note]
 通过`useSortable`，可以将元素设置为可拖拽。

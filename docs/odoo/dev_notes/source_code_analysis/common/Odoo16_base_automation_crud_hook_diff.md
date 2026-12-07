@@ -1,5 +1,5 @@
 ---
-title: Odoo 16 base_automation 与 crud_hook 对比
+title: 挂钩层选择
 sidebar_label: 挂钩层选择
 description: 对比官方自动化与项目 CRUD Hook，并给出二次开发该挂哪一层的判断。
 keyword:
@@ -8,7 +8,7 @@ keyword:
 tags: [odoo]
 ---
 
-# base_automation 与 crud_hook：该挂哪一层
+# 挂钩层选择
 
 :::info[说明]
 对照 `addons/base_automation` 与 `/crud_hook`。机制细节见 [base_automation 源码解析](./Odoo16_base_automation_analysis.md) 与 `/crud_hook/README.md`。本文只回答：两者差在哪、二次开发挂哪一层。

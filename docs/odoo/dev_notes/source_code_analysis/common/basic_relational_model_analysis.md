@@ -1,7 +1,7 @@
 ---
-title: basic_relational_model解析(Odoo16)
+title: RelationalModel
 description: basic_relational_model解析(Odoo16)
-sidebar_label: basic_relational_model解析(Odoo16)
+sidebar_label: RelationalModel
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# basic_relational_model.js 源码解析
+# RelationalModel
 
 > 目标文件：`odoo-16.0/addons/web/static/src/views/basic_relational_model.js`  
 > 解析范围：该文件内全部类 + 关键依赖（沿 `import` 深读到源码层）  

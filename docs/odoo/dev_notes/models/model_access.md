@@ -1,7 +1,7 @@
 ---
-title: 权限体系详解(Odoo 16)
+title: 权限体系
 description: 权限体系详解(Odoo 16)
-sidebar_label: 权限体系详解(Odoo 16)
+sidebar_label: 权限体系
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo 16 权限体系详解：`res.groups`、`ir.model.access` 与 `ir.rule`
+# 权限体系
 
 :::info
 面向“要写对权限、能解释清楚为什么”的开发者说明文档。

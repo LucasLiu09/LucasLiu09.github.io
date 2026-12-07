@@ -1,7 +1,7 @@
 ---
-title: FormView根据字段值设置Record只读(Odoo16)
+title: 按字段值锁表单
 description: FormView根据字段值设置Record只读(Odoo16)
-sidebar_label: FormView根据字段值设置Record只读(Odoo16)
+sidebar_label: 按字段值锁表单
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# FormView根据字段值设置Record只读(Odoo16)
+# 按字段值锁表单
 
 :::info[Note]
 FormView根据字段值设置Record只读，通过在字段中设置domain值来实现由domain来控制Record是否只读。

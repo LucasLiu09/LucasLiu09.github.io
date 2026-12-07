@@ -1,14 +1,14 @@
 ---
-title: Many2one字段Domain字符串解析机制
+title: Many2one Domain
 description: Many2one字段Domain字符串解析机制
-sidebar_label: Many2one字段Domain字符串解析机制
+sidebar_label: Many2one Domain
 keyword:
     - odoo
     - odoo development
 tags: [odoo]
 ---
 
-# Many2one 字段 Domain 字符串解析机制
+# Many2one Domain
 
 > 适用版本：Odoo 16  
 > 源码位置：`odoo/osv/expression.py`、`odoo/models.py`

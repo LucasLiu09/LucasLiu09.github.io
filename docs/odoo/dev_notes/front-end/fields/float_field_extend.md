@@ -1,7 +1,7 @@
 ---
-title: Float Field扩展
+title: Float
 description: Float Field扩展
-sidebar_label: Float Field扩展
+sidebar_label: Float
 keyword:
   - odoo
   - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# Float Field扩展
+# Float
 
 :::info[Note]
 对`FloatField`进行一些扩展以实现更多的功能

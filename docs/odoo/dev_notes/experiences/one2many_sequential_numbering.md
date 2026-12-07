@@ -1,7 +1,7 @@
 ---
-title: One2many 子行编号递增方案
+title: 子行编号
 description: One2many 子行编号递增方案
-sidebar_label: One2many 子行编号递增方案
+sidebar_label: 子行编号
 keyword:
   - odoo
   - odoo development
@@ -12,7 +12,7 @@ last_update:
   author: Lucas
 ---
 
-# Odoo 16 One2many 子行编号递增方案
+# 子行编号
 
 > 适用场景：父记录 Form 上的 One2many 可编辑列表，新增行时自动生成「父级范围内唯一」的序号字段（如 `001`、`002`）。
 

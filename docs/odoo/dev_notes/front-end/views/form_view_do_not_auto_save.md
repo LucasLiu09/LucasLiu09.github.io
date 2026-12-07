@@ -1,7 +1,7 @@
 ---
-title: 设置FormController刷新或离开页面不自动保存。(Odoo16)
+title: 离开页面不自动保存
 description: 设置FormController刷新或离开页面不自动保存。(Odoo16)
-sidebar_label: 设置FormController刷新或离开页面不自动保存。
+sidebar_label: 离开页面不自动保存
 keyword:
     - odoo
     - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# 设置FormController刷新或离开页面不自动保存。(Odoo16)
+# 离开页面不自动保存
 
 :::info[Note]
 在Form视图中，离开页面或页面刷新时，不自动保存单据。

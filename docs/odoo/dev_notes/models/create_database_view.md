@@ -1,7 +1,7 @@
 ---
-title: 创建数据库视图(Odoo16)
+title: 创建数据库视图
 description: 创建数据库视图(Odoo16)
-sidebar_label: 创建数据库视图(Odoo16)
+sidebar_label: 创建数据库视图
 keyword:
     - odoo
     - odoo development
@@ -15,7 +15,7 @@ last_update:
 创建数据库的视图，多用于查询视图或报表。
 :::
 
-# 创建数据库视图(Odoo16)
+# 创建数据库视图
 
 核心部分：
 - `_auto = False`

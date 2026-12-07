@@ -1,7 +1,7 @@
 ---
-title: 系统托盘：快速搜索菜单/Bookmark
+title: 托盘快速搜索
 description: 插件：支持搜索菜单以及添加菜单书签的系统托盘
-sidebar_label: 系统托盘：快速搜索菜单/Bookmark
+sidebar_label: 托盘快速搜索
 hide_table_of_contents: true
 keywords:
 - docs
@@ -10,7 +10,7 @@ tags: [odoo]
 
 ---
 
-# 系统托盘：快速搜索菜单/Bookmark
+# 托盘快速搜索
 
 步骤说明：
 

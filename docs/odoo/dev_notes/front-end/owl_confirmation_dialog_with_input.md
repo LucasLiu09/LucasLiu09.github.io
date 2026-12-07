@@ -1,7 +1,7 @@
 ---
-title: ConfirmationDialogWithInput
+title: 带输入的确认框
 description: OWL - 支持自定义输入框的确认弹窗
-sidebar_label: 支持自定义输入框的确认弹窗
+sidebar_label: 带输入的确认框
 keywords:
 - odoo
 - odoo development
@@ -11,7 +11,7 @@ last_update:
   author: Lucas
 ---
 
-# ConfirmationDialogWithInput
+# 带输入的确认框
 
 :::info[Note]
 基于`Dialog`实现可以通过`props`传输的内容来自定义输入框的一个确认弹窗。

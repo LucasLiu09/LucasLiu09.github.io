@@ -1,7 +1,7 @@
 ---
-title: onchange设置上下文(Odoo16)
+title: onchange 上下文
 description: onchange设置上下文(Odoo16)
-sidebar_label: onchange设置上下文(Odoo16)
+sidebar_label: onchange 上下文
 keyword:
     - odoo
     - odoo development
@@ -15,7 +15,7 @@ last_update:
 onchange设置上下文，以便onchange中update的其他字段触发对应的onchange函数时可以使用上下文。
 :::
 
-# onchange设置上下文(Odoo16)
+# onchange 上下文
 
 ## 修改onchange实现需求
 

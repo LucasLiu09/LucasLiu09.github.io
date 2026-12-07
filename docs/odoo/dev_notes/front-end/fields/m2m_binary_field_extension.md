@@ -1,7 +1,7 @@
 ---
-title: Many2manyBinary Field 扩展
+title: Many2manyBinary
 description: Many2manyBinary Field 扩展
-sidebar_label: Many2manyBinary Field 扩展
+sidebar_label: Many2manyBinary
 keyword:
   - odoo
   - odoo development
@@ -11,7 +11,7 @@ last_update:
   date: 2025/12/1
   author: Lucas
 ---
-# Many2manyBinary field扩展
+# Many2manyBinary
 
 :::info[Note]
 对Many2manyBinary字段进行一些功能扩展
