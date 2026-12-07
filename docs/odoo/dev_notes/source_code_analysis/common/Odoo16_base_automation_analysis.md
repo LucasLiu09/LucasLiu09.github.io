@@ -5,7 +5,7 @@ description: 从资深开发视角梳理 Automated Action 的触发层、hook �
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-automation, odoo16, source-code]
 ---
 
 # base_automation

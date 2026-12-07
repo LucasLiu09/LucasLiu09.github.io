@@ -4,6 +4,9 @@ sidebar_label: OWL Registry
 description: Odoo 16 前端 Registry 的结构、注册方式、覆盖规则，以及 display_notification 实例。
 tags:
     - odoo
+    - owl
+    - odoo16
+    - source-code
 last_update:
   date: 2026/09/11
   author: Lucas

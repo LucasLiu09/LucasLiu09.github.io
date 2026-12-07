@@ -5,7 +5,7 @@ sidebar_label: Python设计模式
 toc_max_heading_level: 4
 keyword:
     - python
-tags: []
+tags: [python]
 last_update:
   date: 2025/7/1
   author: Lucas

@@ -5,7 +5,7 @@ sidebar_label: Search
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view]
 last_update:
   date: 2025/5/18
   author: Lucas

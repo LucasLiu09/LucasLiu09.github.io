@@ -7,6 +7,7 @@ keyword:
   - odoo development
 tags:
   - odoo
+  - odoo-orm
 last_update:
   date: 2026/07/30
   author: Lucas

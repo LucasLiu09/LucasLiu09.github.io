@@ -5,7 +5,7 @@ sidebar_label: Integer
 keyword:
   - odoo
   - odoo development
-tags: [ odoo ]
+tags: [odoo, odoo-field]
 last_update:
   date: 2025/5/28
   author: Lucas

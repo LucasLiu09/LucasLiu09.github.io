@@ -5,7 +5,7 @@ sidebar_label: Float
 keyword:
   - odoo
   - odoo development
-tags: [ odoo ]
+tags: [odoo, odoo-field]
 last_update:
   date: 2025/7/7
   author: Lucas

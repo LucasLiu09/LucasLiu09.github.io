@@ -5,7 +5,7 @@ sidebar_label: 使用外部库
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, owl, third-party]
 last_update:
   date: 2025/5/19
   author: Lucas

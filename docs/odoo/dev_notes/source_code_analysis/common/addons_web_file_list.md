@@ -5,7 +5,7 @@ sidebar_label: Web 导出清单
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo16, source-code]
 last_update:
   date: 2026/1/20
   author: Lucas

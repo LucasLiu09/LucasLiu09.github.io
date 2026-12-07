@@ -7,6 +7,9 @@ keyword:
   - odoo development
 tags:
   - odoo
+  - odoo-field
+  - owl
+  - odoo16
 ---
 
 # Field 开发指南

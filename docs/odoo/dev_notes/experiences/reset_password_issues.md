@@ -7,6 +7,7 @@ keyword:
   - odoo development
 tags:
   - odoo
+  - odoo-security
 last_update:
   date: 2025/12/3
   author: Lucas

@@ -5,7 +5,7 @@ sidebar_label: Owl Component
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, owl, source-code]
 last_update:
   date: 2026/02/11
   author: Lucas

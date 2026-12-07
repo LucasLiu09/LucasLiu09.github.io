@@ -5,7 +5,7 @@ sidebar_label: view/xml的限制
 keywords:
 - docs
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view]
 ---
 
 # 关于view/xml的限制

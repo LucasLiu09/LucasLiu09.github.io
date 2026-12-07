@@ -5,7 +5,7 @@ sidebar_label: 权限体系
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-security, odoo16]
 last_update:
   date: 2026/2/2
   author: Lucas

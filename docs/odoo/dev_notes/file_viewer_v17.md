@@ -5,7 +5,7 @@ sidebar_label: FileViewer
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo17, odoo18]
 last_update:
   date: 2026/3/30
   author: Lucas

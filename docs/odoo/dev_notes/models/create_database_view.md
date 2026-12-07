@@ -5,7 +5,7 @@ sidebar_label: 创建数据库视图
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-orm, odoo16]
 last_update:
   date: 2025/7/10
   author: Lucas

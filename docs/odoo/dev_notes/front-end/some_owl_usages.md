@@ -5,7 +5,7 @@ sidebar_label: Slots
 keywords:
 - docs
 - odoo development
-tags: [odoo]
+tags: [odoo, owl]
 
 ---
 

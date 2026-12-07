@@ -6,7 +6,7 @@ hide_table_of_contents: true
 keywords:
 - docs
 - odoo development
-tags: [odoo]
+tags: [odoo, owl]
 
 ---
 

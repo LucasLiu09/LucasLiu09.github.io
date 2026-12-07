@@ -9,6 +9,9 @@ keyword:
   - rpc
 tags:
     - odoo
+    - odoo-service
+    - odoo16
+    - source-code
 last_update:
   date: 2026/9/24
   author: Lucas

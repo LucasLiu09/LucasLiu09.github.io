@@ -5,7 +5,7 @@ sidebar_label: Email Template
 keywords:
 - docs
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-mail]
 ---
 # Email Template
 

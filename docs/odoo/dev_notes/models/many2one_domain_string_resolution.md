@@ -5,7 +5,7 @@ sidebar_label: Many2one Domain
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-orm]
 ---
 
 # Many2one Domain

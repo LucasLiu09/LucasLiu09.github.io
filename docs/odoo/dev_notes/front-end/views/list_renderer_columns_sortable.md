@@ -5,7 +5,7 @@ sidebar_label: 列显示与顺序
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view]
 last_update:
   date: 2026/01/30
   author: Lucas

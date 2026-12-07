@@ -4,7 +4,7 @@ description: Odoo 16 QWeb 构造邮件
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-mail, odoo16]
 last_update:
   date: 2026/10/15
   author: Lucas

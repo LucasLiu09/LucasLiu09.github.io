@@ -5,7 +5,7 @@ sidebar_label: ListRenderer
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view, odoo16, source-code]
 last_update:
   date: 2026/1/29
   author: Lucas

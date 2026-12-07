@@ -6,7 +6,7 @@ hide_table_of_contents: false
 keywords:
   - docs
   - odoo config
-tags: [odoo]
+tags: [odoo, odoo-deploy]
 ---
 # 配置文件
 

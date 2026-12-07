@@ -5,7 +5,7 @@ sidebar_label: 自定义页面
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, owl]
 last_update:
   date: 2025/5/26
   author: Lucas

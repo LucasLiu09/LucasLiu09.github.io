@@ -5,7 +5,7 @@ sidebar_label: X2Many 导出
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-field]
 last_update:
   date: 2025/5/20
   author: Lucas

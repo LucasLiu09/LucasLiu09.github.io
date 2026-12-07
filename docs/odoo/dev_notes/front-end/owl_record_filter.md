@@ -5,7 +5,7 @@ sidebar_label: QWeb 选择 Many2one
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-field, owl, odoo16]
 last_update:
   date: 2025/5/19
   author: Lucas

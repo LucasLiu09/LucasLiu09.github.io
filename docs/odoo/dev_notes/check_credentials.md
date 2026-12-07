@@ -5,7 +5,7 @@ sidebar_label: 登录认证
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-security]
 last_update:
   date: 2025/5/18
   author: Lucas

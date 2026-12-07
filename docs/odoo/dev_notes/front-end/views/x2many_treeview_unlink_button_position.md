@@ -5,7 +5,7 @@ sidebar_label: 删除按钮靠左
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view, odoo16]
 last_update:
   date: 2025/5/19
   author: Lucas

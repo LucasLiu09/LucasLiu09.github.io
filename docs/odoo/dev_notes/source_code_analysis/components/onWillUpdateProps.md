@@ -5,7 +5,7 @@ sidebar_label: onWillUpdateProps
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, owl, source-code]
 last_update:
   date: 2026/02/05
   author: Lucas

@@ -5,7 +5,7 @@ sidebar_label: 创建新视图
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view, odoo17]
 last_update:
   date: 2025/5/18
   author: Lucas

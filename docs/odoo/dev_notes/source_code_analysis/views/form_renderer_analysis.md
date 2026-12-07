@@ -5,6 +5,9 @@ description: Odoo 16 Web 表单视图 FormRenderer（基于 useViewCompiler/Form
 tags:
   - odoo
   - odoo-web
+  - odoo-view
+  - odoo16
+  - source-code
 slug: /odoo16/web/form/form-renderer
 ---
 

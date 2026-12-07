@@ -5,7 +5,7 @@ description: 对比官方自动化与项目 CRUD Hook，并给出二次开发该
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-automation, odoo16, source-code]
 ---
 
 # 挂钩层选择

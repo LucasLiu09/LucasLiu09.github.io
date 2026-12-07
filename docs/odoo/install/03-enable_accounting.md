@@ -4,7 +4,7 @@ sidebar_label: 社区版启用会计功能
 keywords:
   - docs
   - odoo config
-tags: [odoo]
+tags: [odoo, odoo-deploy]
 ---
 
 # 社区版启用会计功能

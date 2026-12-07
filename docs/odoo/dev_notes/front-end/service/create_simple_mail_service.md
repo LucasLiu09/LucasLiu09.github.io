@@ -7,6 +7,8 @@ keyword:
   - odoo development
 tags:
   - odoo
+  - odoo-mail
+  - odoo-service
 last_update:
   date: 2025/12/2
   author: Lucas

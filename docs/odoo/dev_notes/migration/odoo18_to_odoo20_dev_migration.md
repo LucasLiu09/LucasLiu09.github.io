@@ -10,6 +10,9 @@ keyword:
   - orm
 tags:
     - odoo
+    - odoo-migration
+    - odoo18
+    - odoo20
 last_update:
   date: 2026/10/29
   author: Lucas

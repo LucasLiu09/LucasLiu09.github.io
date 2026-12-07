@@ -5,7 +5,7 @@ sidebar_label: 按字段值锁表单
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view, odoo16]
 last_update:
   date: 2025/5/21
   author: Lucas

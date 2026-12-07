@@ -7,6 +7,8 @@ keyword:
   - odoo development
 tags:
   - odoo
+  - odoo-field
+  - odoo16
 last_update:
   date: 2025/12/2
   author: Lucas

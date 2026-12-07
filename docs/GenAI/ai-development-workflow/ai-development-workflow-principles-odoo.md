@@ -5,7 +5,7 @@ description: 面向 Odoo 团队开发人员的 AI 辅助开发原则说明，介
 keywords:
   - AI
   - odoo
-tags: [AI]
+tags: [AI, ai-workflow]
 ---
 
 # AI 时代下的开发工作方式：原则、工具与团队规范(Odoo篇)

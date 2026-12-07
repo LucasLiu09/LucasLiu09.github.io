@@ -5,7 +5,7 @@ sidebar_label: Locust 压力测试
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-performance]
 last_update:
   date: 2025/11/5
   author: Lucas

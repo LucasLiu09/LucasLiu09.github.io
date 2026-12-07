@@ -5,7 +5,7 @@ sidebar_label: fuzzyLookup
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, source-code]
 last_update:
   date: 2025/5/23
   author: Lucas

@@ -5,7 +5,7 @@ sidebar_label: RelationalModel
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view, odoo16, source-code]
 last_update:
   date: 2026/02/04
   author: Lucas

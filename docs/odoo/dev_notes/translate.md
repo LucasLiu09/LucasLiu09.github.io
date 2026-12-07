@@ -5,7 +5,7 @@ sidebar_label: 翻译
 keywords:
 - docs
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-translate]
 ---
 
 ## 隐式导出

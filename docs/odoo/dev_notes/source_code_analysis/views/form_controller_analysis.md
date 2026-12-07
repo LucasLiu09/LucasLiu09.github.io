@@ -6,6 +6,9 @@ tags:
   - odoo
   - odoo-web
   - odoo-controller
+  - odoo-view
+  - odoo16
+  - source-code
 slug: /odoo16/web/form/form-controller
 ---
 

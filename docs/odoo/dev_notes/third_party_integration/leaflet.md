@@ -5,7 +5,7 @@ sidebar_label: Leaflet(Map)
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, third-party]
 last_update:
   date: 2025/12/24
   author: Lucas

@@ -7,6 +7,7 @@ keyword:
   - odoo development
 tags:
   - odoo
+  - odoo-view
 last_update:
   date: 2025/12/1
   author: Lucas

@@ -5,7 +5,7 @@ sidebar_label: 项目管理认证
 keywords:
   - docs
   - 项目管理
-tags: [projectManager]
+tags: [projectManager, pmp, cspm, prince2]
 ---
 
 # 项目管理认证

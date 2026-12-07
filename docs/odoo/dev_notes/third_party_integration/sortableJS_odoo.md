@@ -5,7 +5,7 @@ sidebar_label: SortableJS 接入
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, third-party]
 last_update:
   date: 2026/02/02
   author: Lucas

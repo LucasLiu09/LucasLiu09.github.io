@@ -5,7 +5,7 @@ sidebar_label: xmlrpc
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-rpc]
 last_update:
   date: 2025/5/18
   author: Lucas

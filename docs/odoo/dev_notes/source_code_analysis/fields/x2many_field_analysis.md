@@ -5,7 +5,7 @@ sidebar_label: X2ManyField
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-field, odoo16, source-code]
 last_update:
   date: 2026/9/22
   author: Lucas

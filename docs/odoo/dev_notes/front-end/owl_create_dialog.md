@@ -5,7 +5,7 @@ sidebar_label: 新建 Dialog
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, owl]
 last_update:
   date: 2025/5/27
   author: Lucas

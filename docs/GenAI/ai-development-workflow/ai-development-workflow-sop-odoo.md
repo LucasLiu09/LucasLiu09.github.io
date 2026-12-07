@@ -5,7 +5,7 @@ description: 面向 Odoo 团队开发人员的 AI 辅助开发工作流 SOP，�
 keywords:
   - AI
   - odoo
-tags: [GenAI]
+tags: [GenAI, ai-workflow]
 ---
 
 # AI 时代下的开发工作流程：团队实操指南(Odoo篇)

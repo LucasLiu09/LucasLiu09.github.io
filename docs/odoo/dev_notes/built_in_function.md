@@ -6,7 +6,7 @@ keywords:
 - docs
 - odoo development
 
-tags: [odoo]
+tags: [odoo, odoo-orm]
 ---
 
 ## write()与update()的区别

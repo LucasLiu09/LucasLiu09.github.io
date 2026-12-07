@@ -5,7 +5,7 @@ sidebar_label: 系统托盘-最小示例
 keywords:
 - docs
 - odoo development
-tags: [odoo]
+tags: [odoo, owl, odoo16]
 
 ---
 

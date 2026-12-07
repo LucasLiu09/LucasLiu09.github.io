@@ -5,7 +5,7 @@ sidebar_label: Generative AI
 keywords:
   - AI
   - GenAI
-tags: [GenAI]
+tags: [GenAI, llm, rag]
 ---
 
 # Generative AI

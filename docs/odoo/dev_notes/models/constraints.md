@@ -5,7 +5,7 @@ sidebar_label: Constraints
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo-orm]
 last_update:
   date: 2025/5/18
   author: Lucas

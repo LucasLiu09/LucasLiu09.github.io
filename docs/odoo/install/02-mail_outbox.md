@@ -4,7 +4,7 @@ sidebar_label: email-发件箱配置
 keywords:
   - docs
   - odoo config
-tags: [odoo]
+tags: [odoo, odoo-deploy, odoo-mail]
 ---
 
 

@@ -5,7 +5,7 @@ sidebar_label: onchange 上下文
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-orm, odoo16]
 last_update:
   date: 2026/1/7
   author: Lucas

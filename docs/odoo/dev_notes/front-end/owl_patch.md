@@ -5,7 +5,7 @@ sidebar_label: Patch
 keywords:
 - odoo
 - odoo development
-tags: [odoo]
+tags: [odoo, owl]
 last_update:
   date: 2025/6/15
   author: Lucas

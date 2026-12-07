@@ -5,7 +5,7 @@ sidebar_label: LazyRelationalModel(Odoo16)
 keyword:
     - odoo
     - odoo development
-tags: [odoo]
+tags: [odoo, odoo-view, odoo16]
 last_update:
   date: 2025/9/15
   author: Lucas

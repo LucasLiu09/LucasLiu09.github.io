@@ -6,7 +6,7 @@ description: 面向真实任务的 Superpowers skills 与 Karpathy Guidelines �
 keywords:
   - AI
   - GenAI
-tags: [GenAI]
+tags: [GenAI, superpowers]
 ---
 
 # Superpowers Skills 与 Rules 快速选择手册

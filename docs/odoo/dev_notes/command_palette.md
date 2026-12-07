@@ -5,7 +5,7 @@ sidebar_label: CommandPalette
 keywords:
 - docs
 - odoo development
-tags: [odoo]
+tags: [odoo, odoo16]
 
 ---
 
