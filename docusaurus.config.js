@@ -171,7 +171,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Lucas's Notes, Lucas Liu. Built with Docusaurus.`,
+        copyright: `© ${new Date().getFullYear()} Lucas's Notebook`,
       },
       mermaid: {
         theme: {
