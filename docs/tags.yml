@@ -167,6 +167,12 @@ ai-thinking:
   permalink: '/ai-thinking'
   description: 'AI 时代的学习方法、信息筛选与独立思考'
 
+# AI 周观点。每周一期的动态筛选
+ai-radar:
+  label: 'AI 周观点'
+  permalink: '/ai-radar'
+  description: '每周筛选值得关注的 AI 动态'
+
 # 项目管理认证
 pmp:
   label: 'PMP'
