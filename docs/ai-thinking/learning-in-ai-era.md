@@ -8,6 +8,9 @@ keywords:
   - 信息过载
   - 社群
 tags: [AI, ai-thinking]
+authors: [lucas]
+last_update:
+  author: Lucas
 ---
 
 # AI 时代的学习困境与破局

@@ -8,6 +8,9 @@ keywords:
   - 认知能力
   - AI 协作
 tags: [AI, ai-thinking]
+authors: [lucas]
+last_update:
+  author: Lucas
 ---
 
 # AI 时代如何不丧失思考能力
