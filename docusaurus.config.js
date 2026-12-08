@@ -109,7 +109,7 @@ const config = {
           },
           {
             type: 'docSidebar',
-            sidebarId: 'generativeAISidebar',
+            sidebarId: 'aiThinkingSidebar',
             position: 'right',
             label: 'Talk about AI',
           },
