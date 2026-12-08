@@ -161,6 +161,12 @@ ai-workflow:
   permalink: '/ai-workflow'
   description: '用 AI 辅助开发的原则和流程'
 
+# AI 时代的思考。反思类文章，和 AI 一起用
+ai-thinking:
+  label: 'AI 时代的思考'
+  permalink: '/ai-thinking'
+  description: 'AI 时代的学习方法、信息筛选与独立思考'
+
 # 项目管理认证
 pmp:
   label: 'PMP'
