@@ -45,6 +45,29 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           include: ['**/*.md', '**/*.mdx', '**/**/*.md', '**/**/*.mdx'],
+          // AI 周观点：文件名为 YYYY-Www，默认按文件名升序（旧在前），
+          // 反转为最新一期排在最前。该分类嵌套在 ai-thinking 自动生成结果内，
+          // 需要递归找到分类后反转其 items。
+          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
+            const items = await defaultSidebarItemsGenerator(args);
+            if (args.item?.dirName !== 'ai-thinking') {
+              return items;
+            }
+            const reverseWeeklyRadar = (list) =>
+              list.map((it) => {
+                if (it.type !== 'category') {
+                  return it;
+                }
+                return {
+                  ...it,
+                  items:
+                    it.label === 'AI 周观点'
+                      ? [...it.items].reverse()
+                      : reverseWeeklyRadar(it.items),
+                };
+              });
+            return reverseWeeklyRadar(items);
+          },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
