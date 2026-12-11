@@ -1,0 +1,9 @@
+{
+  "label": "引用",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "title": "引用",
+    "description": "收在这里的外部文章。可以是中文译文，也可以直接引用。每篇都标明原文和来源所属。"
+  }
+}
