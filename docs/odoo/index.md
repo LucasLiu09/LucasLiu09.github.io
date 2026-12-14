@@ -68,7 +68,7 @@ XML 里怎么声明视图，Web 客户端里表单和列表怎么改，以及对
 
 从 [Field 开发指南](./dev_notes/front-end/fields/field_component_dev_guide.md) 进入。扩展笔记包括 [Char](./dev_notes/front-end/fields/char_field_extension.md)、[Integer](./dev_notes/front-end/fields/integer_field_extend.md)、[Float](./dev_notes/front-end/fields/float_field_extend.md)、[Boolean](./dev_notes/front-end/fields/boolean_field_extension.md)、[Selection](./dev_notes/front-end/fields/selection_field_extension.md)、[Binary](./dev_notes/front-end/fields/binary_field_extension.md)、[Many2many](./dev_notes/front-end/fields/many2many_field_extension.md)、[Many2manyBinary](./dev_notes/front-end/fields/m2m_binary_field_extension.md)、[X2Many](./dev_notes/front-end/fields/x2many_field_extend.mdx)。
 
-源码从 [SelectionField](./dev_notes/source_code_analysis/fields/selection_field_analysis.mdx)、[BinaryField](./dev_notes/source_code_analysis/fields/binary_field_analysis.mdx)、[X2ManyField](./dev_notes/source_code_analysis/fields/x2many_field_analysis.md) 看起。[preloadedData](./dev_notes/source_code_analysis/fields/preloadedData.md) 讲字段预加载。
+源码从 [SelectionField](./dev_notes/source_code_analysis/fields/selection_field_analysis.mdx)、[BinaryField](./dev_notes/source_code_analysis/fields/binary_field_analysis.mdx)、[X2ManyField](./dev_notes/source_code_analysis/fields/x2many_field_analysis.md) 看起。[x2many 增删改权限](./dev_notes/source_code_analysis/fields/x2many_options.md) 专门讲字段 `options` 与子视图属性如何合成 `activeActions`。[preloadedData](./dev_notes/source_code_analysis/fields/preloadedData.md) 讲字段预加载。
 
 ## OWL 与 Web 客户端
 

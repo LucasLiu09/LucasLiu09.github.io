@@ -7,7 +7,7 @@ keyword:
     - odoo development
 tags: [odoo, odoo-field, odoo16, source-code]
 last_update:
-  date: 2026/9/22
+  date: 2026/12/14
   author: Lucas
 ---
 
@@ -36,7 +36,7 @@ last_update:
 ### 2.2 核心 Hooks (Setup 阶段)
 组件在 `setup()` 中通过一系列核心 Hooks 初始化逻辑：
 -   `useX2ManyCrud`: 封装了基础的增删改查逻辑（`saveRecord`, `updateRecord`, `removeRecord`）。
--   `useActiveActions`: 解析架构（Arch）中的权限，确定是否允许创建、编辑或删除记录。
+-   `useActiveActions`: 解析架构（Arch）中的权限，确定是否允许创建、编辑或删除记录。字段 `options`、子视图 `create/edit/delete` 与 `readonly` 如何合并，见 [x2many 增删改权限](./x2many_options.md)。
 -   `useAddInlineRecord`: 专门处理列表行内（Inline）新增记录的逻辑。
 -   `useOpenX2ManyRecord`: 处理在对话框（Dialog）中打开记录详情的逻辑。
 -   `useSelectCreate`: 针对 Many2many 字段，处理打开记录选择器（SelectCreateDialog）的逻辑。
