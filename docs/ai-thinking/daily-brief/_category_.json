@@ -1,0 +1,9 @@
+{
+  "label": "每日追踪",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "title": "主题和论文每日追踪",
+    "description": "每天跟踪 AI Agent / 智能体、开源项目与社区趋势的新消息，以及 arXiv 最新相关论文"
+  }
+}
