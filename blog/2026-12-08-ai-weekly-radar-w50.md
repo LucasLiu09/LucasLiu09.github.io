@@ -1,15 +1,15 @@
 ---
 title: AI 周观点 2026-W50：智能体的"预演"时代
-sidebar_label: 2026-W50：智能体的"预演"时代
+description: 每周筛选过去 7 天真正值得关注的 AI 动态——覆盖周期 2026-12-01 ~ 2026-12-08
 keywords:
   - AI
   - 周报
   - 智能体
   - 世界模型
+date: "2026-12-08"
+slug: ai-weekly-radar-2026-w50
 tags: [AI, ai-thinking, ai-radar]
 authors: [lucas]
-last_update:
-  author: Lucas
 ---
 
 # AI 周观点 2026-W50：智能体的"预演"时代
@@ -21,6 +21,8 @@ last_update:
 :::
 
 **本期一句话**：本周的主线是"智能体学会预演"——从 ARC-AGI-3 的符号建模到小米 WIA 的世界模型，"行动前先预测后果"成为智能体能力的新前沿；而 OpenAI 与 Anthropic 的密码学联合声明，则标志着前沿模型开始触及人类安全基础设施的底层数学。
+
+<!-- truncate -->
 
 ---
 

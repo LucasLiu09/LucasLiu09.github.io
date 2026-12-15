@@ -45,29 +45,6 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           include: ['**/*.md', '**/*.mdx', '**/**/*.md', '**/**/*.mdx'],
-          // AI 周观点：文件名为 YYYY-Www，默认按文件名升序（旧在前），
-          // 反转为最新一期排在最前。该分类嵌套在 ai-thinking 自动生成结果内，
-          // 需要递归找到分类后反转其 items。
-          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
-            const items = await defaultSidebarItemsGenerator(args);
-            if (args.item?.dirName !== 'ai-thinking') {
-              return items;
-            }
-            const reverseWeeklyRadar = (list) =>
-              list.map((it) => {
-                if (it.type !== 'category') {
-                  return it;
-                }
-                return {
-                  ...it,
-                  items:
-                    it.label === 'AI 周观点'
-                      ? [...it.items].reverse()
-                      : reverseWeeklyRadar(it.items),
-                };
-              });
-            return reverseWeeklyRadar(items);
-          },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
@@ -77,22 +54,21 @@ const config = {
           // :::office 会在文档链接变成站点资源之后，再换成预览组件。
           remarkPlugins: [officePreviewRemark],
         },
-        blog: false,
-//        blog: {
-//          showReadingTime: true,
-//          feedOptions: {
-//            type: ['rss', 'atom'],
-//            xslt: true,
-//          },
-//          // Please change this to your repo.
-//          // Remove this to remove the "edit this page" links.
-//          editUrl:
-//            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-//          // Useful options to enforce blogging best practices
-//          onInlineTags: 'warn',
-//          onInlineAuthors: 'warn',
-//          onUntruncatedBlogPosts: 'warn',
-//        },
+        blog: {
+          showReadingTime: false,
+          postsPerPage: 10,
+          feedOptions: {
+            type: ['rss', 'atom'],
+            xslt: true,
+          },
+          // Useful options to enforce blogging best practices
+          onInlineTags: 'warn',
+          onInlineAuthors: 'warn',
+          onUntruncatedBlogPosts: 'warn',
+          // Please change this to your repo.
+          // Remove this to remove the "edit this page" links.
+          editUrl: 'https://github.com/LucasLiu09/LucasLiu09.github.io/blob/main',
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -141,6 +117,12 @@ const config = {
             sidebarId: 'projectManagerSidebar',
             position: 'right',
             label: 'Project Management',
+          },
+          {
+            to: '/blog',
+            label: 'Blog',
+            position: 'right',
+            activeBasePath: '/blog',
           },
           {
             href: 'https://github.com/LucasLiu09/LucasLiu09.github.io',

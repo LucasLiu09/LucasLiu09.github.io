@@ -1,6 +1,5 @@
 ---
 title: 主题和论文每日追踪 2026-12-15
-sidebar_label: "2026-12-15"
 description: AI Agent / 智能体与开源社区每日动态，以及 arXiv 最新相关论文（2026-12-15 期）
 keywords:
   - AI
@@ -9,10 +8,10 @@ keywords:
   - 开源
   - arXiv
   - 日报
+date: "2026-12-15"
+slug: daily-agent-paper-tracking-2026-12-15
 tags: [AI, ai-thinking, ai-daily]
 authors: [lucas]
-last_update:
-  author: Lucas
 ---
 
 # 主题和论文每日追踪 2026-12-15
@@ -24,6 +23,8 @@ last_update:
 :::
 
 **本期一句话**：DeepSeek 开源长程 Agent 新版本 V4.1-Flash-1214，OpenAI 发布实时操控电脑的 Skydive，谷歌把 Gemini Agent 推向个人用户；同一天，MCP 生态出现首起公开供应链投毒事件。
+
+<!-- truncate -->
 
 ---
 

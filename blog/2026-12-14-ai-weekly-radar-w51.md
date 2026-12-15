@@ -1,16 +1,16 @@
 ---
 title: AI 周观点 2026-W51：跑得更久，写得更明白
-sidebar_label: 2026-W51：跑得更久，写得更明白
+description: 每周筛选过去 7 天真正值得关注的 AI 动态——覆盖周期 2026-12-07 ~ 2026-12-14
 keywords:
   - AI
   - 周报
   - 持续推理
   - 预训练
   - 代码表征
+date: "2026-12-14"
+slug: ai-weekly-radar-2026-w51
 tags: [AI, ai-thinking, ai-radar]
 authors: [lucas]
-last_update:
-  author: Lucas
 ---
 
 # AI 周观点 2026-W51：跑得更久，写得更明白
@@ -22,6 +22,8 @@ last_update:
 :::
 
 **本期一句话**：模型被允许在单个任务上连续工作超过一天，预训练数据被指出会留下后训练清不掉的行为；同一周，代码被用来写明图像、声音和工具调用。
+
+<!-- truncate -->
 
 ---
 

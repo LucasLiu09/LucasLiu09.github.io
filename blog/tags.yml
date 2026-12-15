@@ -1,19 +1,15 @@
-facebook:
-  label: Facebook
-  permalink: /facebook
-  description: Facebook tag description
+AI:
+  label: 'AI'
+  description: 'AI 领域动态与思考'
 
-hello:
-  label: Hello
-  permalink: /hello
-  description: Hello tag description
+ai-thinking:
+  label: 'AI 时代的思考'
+  description: 'AI 时代的学习方法、信息筛选与独立思考'
 
-docusaurus:
-  label: Docusaurus
-  permalink: /docusaurus
-  description: Docusaurus tag description
+ai-radar:
+  label: 'AI 周观点'
+  description: '每周一期，筛选过去 7 天真正值得关注的 AI 动态'
 
-hola:
-  label: Hola
-  permalink: /hola
-  description: Hola tag description
+ai-daily:
+  label: '每日追踪'
+  description: '主题和论文每日追踪'
