@@ -1,5 +1,7 @@
+import {useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
+import useReveal from '@site/src/utils/useReveal';
 import styles from './styles.module.css';
 
 const TIMELINE_DAYS = 8;
@@ -11,6 +13,57 @@ const TYPE_LABELS = {
 
 function pad(value) {
   return `${value}`.padStart(2, '0');
+}
+
+/** 一组数字从 0 数到目标值，只做一次；减少动效偏好或 SSR 时直接显示最终值。 */
+function useCountUp(targets, duration = 900) {
+  const ref = useRef(null);
+  const [values, setValues] = useState(targets);
+  const key = targets.join(',');
+
+  useEffect(() => {
+    const currentTargets = key.split(',').map(Number);
+    const el = ref.current;
+    if (!el || typeof window === 'undefined') return;
+
+    if (
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setValues(currentTargets);
+      return;
+    }
+
+    let frame;
+    let start;
+    setValues(currentTargets.map(() => 0));
+
+    const run = (now) => {
+      if (start === undefined) start = now;
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValues(currentTargets.map((target) => Math.round(target * eased)));
+      if (progress < 1) frame = requestAnimationFrame(run);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          frame = requestAnimationFrame(run);
+        }
+      },
+      {threshold: 0.4},
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [key, duration]);
+
+  return [values, ref];
 }
 
 function formatDay(timestamp) {
@@ -61,9 +114,12 @@ export default function SiteActivity({activity}) {
     .map((cell) => `${cell.label} ${cell.count} 次`)
     .join('，');
 
+  const revealRef = useReveal();
+  const [[docsCount, postsCount], countRef] = useCountUp([totalDocs, totalPosts]);
+
   return (
     <section className={styles.activity} aria-labelledby="site-activity-title">
-      <div className={styles.inner}>
+      <div ref={revealRef} className={`${styles.inner} reveal`}>
         <div className={styles.intro}>
           <Heading as="h2" id="site-activity-title" className={styles.title}>
             最近更新
@@ -72,14 +128,17 @@ export default function SiteActivity({activity}) {
           <p className={styles.when}>
             最近更新于 <time dateTime={today.toISOString()}>{formatDay(updatedAt)}</time>
           </p>
-          <p className={styles.meta}>
-            共 {totalDocs} 篇文档 · {totalPosts} 篇文章
+          <p className={styles.meta} ref={countRef}>
+            共 <span>{docsCount}</span> 篇文档 · <span>{postsCount}</span> 篇文章
           </p>
 
           <figure className={styles.heatmap}>
             <div className={styles.timeline}>
-              {timeline.map((cell) => (
-                <span key={cell.date} className={styles.cellWrap}>
+              {timeline.map((cell, index) => (
+                <span
+                  key={cell.date}
+                  className={styles.cellWrap}
+                  style={{'--heat-index': index}}>
                   <span
                     className={styles.cell}
                     data-level={heatLevel(cell.count)}
@@ -112,7 +171,7 @@ export default function SiteActivity({activity}) {
 
         <div>
           {featured && (
-            <Link className={styles.featured} to={featured.href}>
+            <Link className={`${styles.featured} hoverLine`} to={featured.href}>
               <span className={styles.featuredKicker}>
                 <span className={styles.featuredBadge}>头条</span>
                 <time dateTime={new Date(featured.date).toISOString()}>
@@ -132,7 +191,7 @@ export default function SiteActivity({activity}) {
           <ol className={styles.list}>
             {items.map((item) => (
               <li key={item.href}>
-                <Link className={styles.item} to={item.href}>
+                <Link className={`${styles.item} hoverLine`} to={item.href}>
                   <span className={styles.type} data-type={item.type}>
                     {TYPE_LABELS[item.type] || item.type}
                   </span>

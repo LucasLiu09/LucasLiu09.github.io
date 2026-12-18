@@ -5,6 +5,7 @@ import {usePluginData} from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import SiteActivity from '@site/src/components/SiteActivity';
+import useReveal from '@site/src/utils/useReveal';
 import styles from './index.module.css';
 
 const credentials = [
@@ -59,15 +60,17 @@ function HomepageHeader() {
   return (
     <header className={styles.masthead}>
       <div className={styles.mastheadInner}>
-        <div className={styles.intro}>
-          <Heading as="h1" className={styles.title}>
+        <div className={`${styles.intro} heroEnter`}>
+          <Heading as="h1" className={styles.title} style={{'--enter-index': 0}}>
             {siteConfig.title}
           </Heading>
-          <p className={styles.tagline}>{siteConfig.tagline}</p>
-          <p className={styles.lead}>
+          <p className={styles.tagline} style={{'--enter-index': 1}}>
+            {siteConfig.tagline}
+          </p>
+          <p className={styles.lead} style={{'--enter-index': 2}}>
             主要记录 Odoo 的开发，用法与源码一并收录。生成式 AI 与项目管理附于其后。
           </p>
-          <div className={styles.actions}>
+          <div className={styles.actions} style={{'--enter-index': 3}}>
             <Link className={styles.primary} to="/docs/odoo/">
               查阅 Odoo
             </Link>
@@ -82,8 +85,10 @@ function HomepageHeader() {
             </Link>
           </div>
         </div>
-        <div className={styles.mark}>
-          <img src={mark} alt="" width="1024" height="1024" loading="lazy" />
+        <div className={`${styles.mark} markEnter`}>
+          <div className="markFloat">
+            <img src={mark} alt="" width="1024" height="1024" loading="lazy" />
+          </div>
         </div>
       </div>
     </header>
@@ -99,13 +104,15 @@ function SectionHeading({children}) {
 }
 
 function StartHere() {
+  const ref = useReveal();
+
   return (
     <section className={styles.section}>
-      <div className={styles.sectionInner}>
+      <div ref={ref} className={`${styles.sectionInner} reveal`}>
         <SectionHeading>选读</SectionHeading>
-        <ol className={styles.startList}>
-          {startHere.map((item) => (
-            <li key={item.href}>
+        <ol className={`${styles.startList} revealList`}>
+          {startHere.map((item, index) => (
+            <li key={item.href} className="revealItem" style={{'--reveal-index': index}}>
               <Link className={styles.startLink} to={item.href}>
                 <span className={styles.startName}>{item.title}</span>
                 <span className={styles.startNote}>{item.note}</span>
@@ -119,13 +126,15 @@ function StartHere() {
 }
 
 function Credentials() {
+  const ref = useReveal();
+
   return (
     <section className={styles.section}>
-      <div className={styles.sectionInner}>
+      <div ref={ref} className={`${styles.sectionInner} reveal`}>
         <SectionHeading>资质</SectionHeading>
-        <ol className={styles.timeline}>
-          {credentials.map((item) => (
-            <li key={item.name} className={styles.event}>
+        <ol className={`${styles.timeline} revealList`}>
+          {credentials.map((item, index) => (
+            <li key={item.name} className={`${styles.event} revealItem`} style={{'--reveal-index': index}}>
               <Link className={styles.eventLink} to="/docs/project_manager/">
                 <time dateTime={item.dateTime}>{item.date}</time>
                 <span className={styles.eventName}>{item.name}</span>

@@ -76,6 +76,20 @@
   flex-direction: column;
   align-items: center;
   gap: 0.28rem;
+  animation: heatGrow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--heat-index, 0) * 45ms);
+}
+
+/* CSS modules 会给 animation-name 起哈希名，keyframes 必须定义在同一个 module 里。 */
+@keyframes heatGrow {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .cellDay {
@@ -278,6 +292,17 @@
   font-size: 0.74rem;
   letter-spacing: 0.08em;
   line-height: 1.5;
+  animation: badgePulse 2.6s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(154, 63, 34, 0.35);
+  }
+  60% {
+    box-shadow: 0 0 0 5px rgba(154, 63, 34, 0);
+  }
 }
 
 :global([data-theme='dark']) .featuredBadge {
