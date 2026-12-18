@@ -79,6 +79,7 @@ const config = {
   plugins: [
     'plugin-image-zoom',
     './src/plugins/mermaidD3Transition.js',
+    './src/plugins/siteActivity.js',
   ],
 
   // 官方 Mermaid 主题会替换经典主题里的空 Mermaid 组件。

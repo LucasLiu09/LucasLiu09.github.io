@@ -1,9 +1,11 @@
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {usePluginData} from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import SiteActivity from '@site/src/components/SiteActivity';
 import styles from './index.module.css';
 
 const credentials = [
@@ -131,6 +133,8 @@ function StartHere() {
 }
 
 export default function Home() {
+  const activity = usePluginData('site-activity');
+
   return (
     <Layout
       title="首页"
@@ -140,6 +144,7 @@ export default function Home() {
         <HomepageFeatures />
         <Credentials />
         <StartHere />
+        <SiteActivity activity={activity} />
       </main>
     </Layout>
   );
