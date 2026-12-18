@@ -4,7 +4,6 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import SiteActivity from '@site/src/components/SiteActivity';
 import styles from './index.module.css';
 
@@ -60,9 +59,6 @@ function HomepageHeader() {
   return (
     <header className={styles.masthead}>
       <div className={styles.mastheadInner}>
-        <div className={styles.mark}>
-          <img src={mark} alt="Lucas" />
-        </div>
         <div className={styles.intro}>
           <Heading as="h1" className={styles.title}>
             {siteConfig.title}
@@ -78,29 +74,38 @@ function HomepageHeader() {
             <Link className={styles.secondary} to="/docs/GenAI/">
               查阅生成式 AI
             </Link>
+            <Link className={styles.tertiary} to="/docs/project_manager/">
+              项目管理
+            </Link>
           </div>
+        </div>
+        <div className={styles.mark}>
+          <img src={mark} alt="" width="1024" height="1024" loading="lazy" />
         </div>
       </div>
     </header>
   );
 }
 
-function Credentials() {
+function SectionHeading({children}) {
   return (
-    <section className={styles.creds}>
-      <div className={styles.credsInner}>
-        <div>
-          <Heading as="h2" className={styles.startTitle}>
-            资质
-          </Heading>
-        </div>
-        <ol className={styles.timeline}>
-          {credentials.map((item) => (
-            <li key={item.name} className={styles.event}>
-              <Link className={styles.eventLink} to="/docs/project_manager/">
-                <time dateTime={item.dateTime}>{item.date}</time>
-                <span className={styles.eventName}>{item.name}</span>
-                <span className={styles.eventDetail}>{item.detail}</span>
+    <Heading as="h2" className={styles.sectionTitle}>
+      {children}
+    </Heading>
+  );
+}
+
+function StartHere() {
+  return (
+    <section className={styles.section}>
+      <div className={styles.sectionInner}>
+        <SectionHeading>选读</SectionHeading>
+        <ol className={styles.startList}>
+          {startHere.map((item) => (
+            <li key={item.href}>
+              <Link className={styles.startLink} to={item.href}>
+                <span className={styles.startName}>{item.title}</span>
+                <span className={styles.startNote}>{item.note}</span>
               </Link>
             </li>
           ))}
@@ -110,19 +115,18 @@ function Credentials() {
   );
 }
 
-function StartHere() {
+function Credentials() {
   return (
-    <section className={styles.start}>
-      <div className={styles.startInner}>
-        <Heading as="h2" className={styles.startTitle}>
-          选读
-        </Heading>
-        <ol className={styles.startList}>
-          {startHere.map((item) => (
-            <li key={item.href}>
-              <Link className={styles.startLink} to={item.href}>
-                <span className={styles.startName}>{item.title}</span>
-                <span className={styles.startNote}>{item.note}</span>
+    <section className={styles.section}>
+      <div className={styles.sectionInner}>
+        <SectionHeading>资质</SectionHeading>
+        <ol className={styles.timeline}>
+          {credentials.map((item) => (
+            <li key={item.name} className={styles.event}>
+              <Link className={styles.eventLink} to="/docs/project_manager/">
+                <time dateTime={item.dateTime}>{item.date}</time>
+                <span className={styles.eventName}>{item.name}</span>
+                <span className={styles.eventDetail}>{item.detail}</span>
               </Link>
             </li>
           ))}
@@ -141,10 +145,9 @@ export default function Home() {
       description="Lucas 的笔记。以 Odoo 16 的开发为主，另有生成式 AI 与项目管理。">
       <main className={styles.page}>
         <HomepageHeader />
-        <HomepageFeatures />
-        <Credentials />
         <StartHere />
         <SiteActivity activity={activity} />
+        <Credentials />
       </main>
     </Layout>
   );

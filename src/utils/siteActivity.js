@@ -63,6 +63,7 @@ async function loadBlogPosts() {
       date,
       modified: stat.mtimeMs,
       meta: resolveAuthor(frontMatter.authors, authors),
+      description: frontMatter.description || '',
     });
   }
   return posts;
@@ -84,6 +85,7 @@ async function loadDocs() {
       date: stat.mtime,
       modified: stat.mtimeMs,
       meta: DOC_SECTIONS[rel.split('/')[0]] || '文档',
+      description: frontMatter.description || '',
     });
   }
   return docs;

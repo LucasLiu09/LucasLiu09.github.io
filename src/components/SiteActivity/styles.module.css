@@ -1,12 +1,12 @@
 .activity {
-  padding: 0.25rem 1.5rem 4.5rem;
+  padding: 0 1.5rem 2.5rem;
 }
 
 .inner {
   max-width: 1080px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: 12.5rem minmax(0, 1fr);
   gap: 1.5rem 2.5rem;
   align-items: start;
   padding-top: 1.75rem;
@@ -18,31 +18,41 @@
 }
 
 .title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.5rem;
   margin: 0;
   font-family: Palatino, 'Palatino Linotype', 'Songti SC', serif;
   font-size: 1.55rem;
   font-weight: 500;
 }
 
+.recent {
+  color: #9a3f22;
+  font-family: Palatino, 'Palatino Linotype', serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+:global([data-theme='dark']) .recent {
+  color: #e7a08a;
+}
+
 .when {
   margin: 0.6rem 0 0;
   color: #9a3f22;
   font-family: Palatino, 'Palatino Linotype', serif;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-}
-
-.recent {
-  color: var(--ifm-color-emphasis-700);
-  font-family: inherit;
-  font-size: 0.88rem;
-  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .meta {
   margin: 0.4rem 0 0;
   color: var(--ifm-color-emphasis-700);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   letter-spacing: 0.02em;
 }
 
@@ -50,11 +60,28 @@
   color: #e7a08a;
 }
 
-/* 近几天的更新格子，像一条小活动条。 */
+/* 最近几天的更新热力图：每格下面标星期，图例和总结写成一行。 */
+.heatmap {
+  margin: 1.25rem 0 0;
+}
+
 .timeline {
   display: flex;
-  gap: 0.32rem;
-  margin-top: 1.35rem;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.cellWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.cellDay {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.7rem;
+  line-height: 1;
 }
 
 .cell {
@@ -107,20 +134,34 @@
 }
 
 .legend {
-  margin: 0.55rem 0 0;
-  color: var(--ifm-color-emphasis-600);
-  font-size: 0.82rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0.6rem 0 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8rem;
   letter-spacing: 0.03em;
 }
 
 .scale {
   display: flex;
   align-items: center;
-  gap: 0.28rem;
-  margin: 0.45rem 0 0;
-  color: var(--ifm-color-emphasis-600);
+  gap: 0.22rem;
   font-size: 0.76rem;
   letter-spacing: 0.04em;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .scaleLabel {
@@ -259,9 +300,29 @@
 }
 
 .itemMeta {
-  color: var(--ifm-color-emphasis-600);
+  color: var(--ifm-color-emphasis-700);
   font-size: 0.86rem;
   letter-spacing: 0.02em;
+}
+
+.itemDesc {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  margin-top: 0.08rem;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:global([data-theme='dark']) .itemMeta {
+  color: var(--ifm-color-emphasis-600);
+}
+
+:global([data-theme='dark']) .itemDesc {
+  color: var(--ifm-color-emphasis-700);
 }
 
 .date {
@@ -298,6 +359,11 @@
     flex-direction: column;
     gap: 0.1rem;
     min-width: 0;
+  }
+
+  /* 窄屏放不下摘要，隐藏掉避免撑出横向滚动条。 */
+  .itemDesc {
+    display: none;
   }
 
   .date {

@@ -130,11 +130,6 @@ const config = {
             label: 'GitHub',
             position: 'right',
           },
-          {
-            href: 'https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm',
-            label: '《十五五规划纲要》',
-            position: 'left',
-          },
         ],
       },
       footer: {
@@ -174,9 +169,13 @@ const config = {
                 href: 'https://github.com/LucasLiu09',
               },
               {
+                label: '《十五五规划纲要》',
+                href: 'https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm',
+              },
+              {
                 label: '引用：《十五五规划纲要》- PDF',
                 href: 'https://www.ndrc.gov.cn/fggz/fzzlgh/gjfzgh/202603/U020260317369114704096.pdf',
-              }
+              },
             ],
           },
         ],

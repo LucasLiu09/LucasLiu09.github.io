@@ -8,23 +8,25 @@
   background-image: radial-gradient(ellipse at 12% 0%, rgba(196, 92, 46, 0.18), transparent 48%);
 }
 
+/* 首屏：文字在左，水墨头像缩小做右侧装饰，让标题和两个 CTA 靠上。 */
 .masthead {
-  padding: 4.25rem 1.5rem 1.25rem;
+  padding: 3.5rem 1.5rem 2.5rem;
 }
 
 .mastheadInner {
   max-width: 1080px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
-  gap: 2.5rem 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 260px);
+  gap: 2rem 3.5rem;
   align-items: center;
 }
 
 .mark {
+  max-width: 260px;
   margin: 10px;
   background: #fffcf8;
-  padding: 1.15rem 1.15rem 0.55rem;
+  padding: 0.85rem 0.85rem 0.4rem;
   border-radius: 2px;
   outline: 1px solid rgba(154, 63, 34, 0.45);
   outline-offset: 7px;
@@ -74,7 +76,7 @@
 
 .lead {
   margin: 1.15rem 0 0;
-  max-width: 36rem;
+  max-width: 40rem;
   font-size: 1.05rem;
   line-height: 1.85;
 }
@@ -82,6 +84,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.85rem 1.15rem;
   margin-top: 1.7rem;
 }
@@ -130,8 +133,22 @@
   text-decoration: none;
 }
 
+.tertiary {
+  align-self: center;
+  color: #9a3f22;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.tertiary:hover {
+  color: #9a3f22;
+  text-decoration: underline;
+}
+
 .primary:focus-visible,
-.secondary:focus-visible {
+.secondary:focus-visible,
+.tertiary:focus-visible {
   outline: 2px solid #9a3f22;
   outline-offset: 3px;
 }
@@ -159,44 +176,97 @@
   box-shadow: inset 0 0 0 1px #e7a08a;
 }
 
-.creds {
-  padding: 0.5rem 1.5rem 0.5rem;
+:global([data-theme='dark']) .tertiary,
+:global([data-theme='dark']) .tertiary:hover {
+  color: #e7a08a;
 }
 
-.credsInner {
+/* 区块：统一上分隔线、统一上下间距，标题左栏对齐。 */
+.section {
+  padding: 0 1.5rem 2.5rem;
+}
+
+.sectionInner {
   max-width: 1080px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: 12.5rem minmax(0, 1fr);
   gap: 1.5rem 2.5rem;
   align-items: start;
   padding-top: 1.75rem;
   border-top: 1px solid rgba(28, 25, 23, 0.12);
 }
 
-:global([data-theme='dark']) .credsInner {
+:global([data-theme='dark']) .sectionInner {
   border-top-color: rgba(243, 239, 230, 0.14);
 }
 
-.credsMore {
-  display: inline-block;
-  margin-top: 0.65rem;
-  color: #9a3f22;
-  font-size: 0.92rem;
-  letter-spacing: 0.04em;
+.sectionTitle {
+  margin: 0.15rem 0 0;
+  font-family: Palatino, 'Palatino Linotype', 'Songti SC', serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+/* 选读 */
+.startList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: piece;
+}
+
+.startLink {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.35rem;
+  row-gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+  color: inherit;
   text-decoration: none;
 }
 
-.credsMore:hover {
+.startLink::before {
+  counter-increment: piece;
+  content: counter(piece, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  align-self: center;
   color: #9a3f22;
-  text-decoration: underline;
+  font-family: Palatino, 'Palatino Linotype', serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
 }
 
-:global([data-theme='dark']) .credsMore,
-:global([data-theme='dark']) .credsMore:hover {
+.startLink:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.startLink:hover .startName {
+  color: #9a3f22;
+}
+
+:global([data-theme='dark']) .startLink {
+  border-bottom-color: rgba(243, 239, 230, 0.12);
+}
+
+:global([data-theme='dark']) .startLink::before,
+:global([data-theme='dark']) .startLink:hover .startName {
   color: #e7a08a;
 }
 
+.startName {
+  font-weight: 600;
+}
+
+.startNote {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* 资质（页面最底部） */
 .timeline {
   list-style: none;
   margin: 0.35rem 0 0;
@@ -282,87 +352,9 @@
   color: #e7a08a;
 }
 
-.start {
-  padding: 0.25rem 1.5rem 5rem;
-}
-
-.startInner {
-  max-width: 1080px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  gap: 1.5rem 2.5rem;
-  align-items: start;
-  padding-top: 1.75rem;
-  border-top: 1px solid rgba(28, 25, 23, 0.12);
-}
-
-:global([data-theme='dark']) .startInner {
-  border-top-color: rgba(243, 239, 230, 0.14);
-}
-
-.startTitle {
-  margin: 0.15rem 0 0;
-  font-family: Palatino, 'Palatino Linotype', 'Songti SC', serif;
-  font-size: 1.55rem;
-  font-weight: 500;
-}
-
-.startList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: piece;
-}
-
-.startLink {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  column-gap: 0.35rem;
-  row-gap: 0.15rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
-  color: inherit;
-  text-decoration: none;
-}
-
-.startLink::before {
-  counter-increment: piece;
-  content: counter(piece, decimal-leading-zero);
-  grid-row: 1 / span 2;
-  align-self: center;
-  color: #9a3f22;
-  font-family: Palatino, 'Palatino Linotype', serif;
-  font-size: 0.92rem;
-  letter-spacing: 0.04em;
-}
-
-.startLink:hover {
-  color: inherit;
-  text-decoration: none;
-}
-
-.startLink:hover .startName {
-  color: #9a3f22;
-}
-
-:global([data-theme='dark']) .startLink {
-  border-bottom-color: rgba(243, 239, 230, 0.12);
-}
-
-:global([data-theme='dark']) .startLink::before,
-:global([data-theme='dark']) .startLink:hover .startName {
-  color: #e7a08a;
-}
-
-.startName {
-  font-weight: 600;
-}
-
-.startNote {
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.92rem;
-  line-height: 1.5;
+/* 页面最后一节的下留白。 */
+.section:last-child {
+  padding-bottom: 5rem;
 }
 
 @media screen and (max-width: 996px) {
@@ -370,9 +362,17 @@
     padding-top: 2rem;
   }
 
-  .mastheadInner,
-  .credsInner,
-  .startInner {
+  .mastheadInner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .mark {
+    order: -1;
+    max-width: 200px;
+  }
+
+  .sectionInner {
     grid-template-columns: 1fr;
   }
 
@@ -406,9 +406,5 @@
   .event::after {
     top: 0.2rem;
     left: 0;
-  }
-
-  .mark {
-    max-width: 460px;
   }
 }

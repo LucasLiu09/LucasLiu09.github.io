@@ -9,11 +9,8 @@ const TYPE_LABELS = {
   doc: '文档',
 };
 
-function formatDate(timestamp) {
-  const date = new Date(timestamp);
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  const day = `${date.getDate()}`.padStart(2, '0');
-  return `${date.getFullYear()}.${month}.${day}`;
+function pad(value) {
+  return `${value}`.padStart(2, '0');
 }
 
 function formatDay(timestamp) {
@@ -34,6 +31,13 @@ function startOfDay(timestamp) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
 }
 
+/** 日期跟栏头统一：今年用「12.18」，往年补上「2025.12.18」。 */
+function formatListDate(timestamp, today) {
+  const date = new Date(timestamp);
+  const monthDay = `${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
+  return date.getFullYear() === today.getFullYear() ? monthDay : `${date.getFullYear()}.${monthDay}`;
+}
+
 /** 按当天更新次数分三档：0 次留空，1 次 / 2 次 / 3 次以上逐档加深。 */
 function heatLevel(count) {
   if (count <= 0) return 0;
@@ -48,8 +52,14 @@ export default function SiteActivity({activity}) {
   if (!updatedAt || !items || items.length === 0) return null;
 
   // 这是静态页面，「今天」按构建时间算，构建后日期相对变化不会更新。
+  const today = new Date(updatedAt);
   const recent = relativeLabel(updatedAt, updatedAt);
   const activeDays = timeline.filter((cell) => cell.count > 0).length;
+  const activitySummary = `近 ${TIMELINE_DAYS} 天有 ${activeDays} 天在更新`;
+  const heatmapSummary = timeline
+    .filter((cell) => cell.count > 0)
+    .map((cell) => `${cell.label} ${cell.count} 次`)
+    .join('，');
 
   return (
     <section className={styles.activity} aria-labelledby="site-activity-title">
@@ -57,36 +67,43 @@ export default function SiteActivity({activity}) {
         <div className={styles.intro}>
           <Heading as="h2" id="site-activity-title" className={styles.title}>
             最近更新
+            {recent && <span className={styles.recent}>{recent}</span>}
           </Heading>
           <p className={styles.when}>
-            最近更新于 <time dateTime={new Date(updatedAt).toISOString()}>{formatDay(updatedAt)}</time>
-            {recent && <span className={styles.recent}> · {recent}</span>}
+            最近更新于 <time dateTime={today.toISOString()}>{formatDay(updatedAt)}</time>
           </p>
           <p className={styles.meta}>
             共 {totalDocs} 篇文档 · {totalPosts} 篇文章
           </p>
 
-          <div className={styles.timeline} aria-hidden="true">
-            {timeline.map((cell) => (
-              <span
-                key={cell.date}
-                className={styles.cell}
-                data-level={heatLevel(cell.count)}
-                title={`${cell.label}：${cell.count} 次更新`}
-              />
-            ))}
-          </div>
-          <p className={styles.legend}>
-            近 {TIMELINE_DAYS} 天有 {activeDays} 天在更新
-          </p>
-          <p className={styles.scale} aria-hidden="true">
-            <span className={styles.scaleLabel}>少</span>
-            <span className={styles.scaleCell} data-level="0" />
-            <span className={styles.scaleCell} data-level="1" />
-            <span className={styles.scaleCell} data-level="2" />
-            <span className={styles.scaleCell} data-level="3" />
-            <span className={styles.scaleLabel}>多</span>
-          </p>
+          <figure className={styles.heatmap}>
+            <div className={styles.timeline}>
+              {timeline.map((cell) => (
+                <span key={cell.date} className={styles.cellWrap}>
+                  <span
+                    className={styles.cell}
+                    data-level={heatLevel(cell.count)}
+                    title={`${cell.label}：${cell.count} 次更新`}
+                  />
+                  <span className={styles.cellDay}>{formatWeekday(cell.date)}</span>
+                </span>
+              ))}
+            </div>
+            <p className={styles.legend}>
+              <span>{activitySummary}</span>
+              <span className={styles.scale}>
+                <span className={styles.scaleLabel}>少</span>
+                <span className={styles.scaleCell} data-level="0" />
+                <span className={styles.scaleCell} data-level="1" />
+                <span className={styles.scaleCell} data-level="2" />
+                <span className={styles.scaleCell} data-level="3" />
+                <span className={styles.scaleLabel}>多</span>
+              </span>
+            </p>
+            <figcaption className={styles.srOnly}>
+              {activitySummary}：{heatmapSummary}
+            </figcaption>
+          </figure>
 
           <Link className={styles.more} to="/blog">
             查看全部动态 →
@@ -102,10 +119,13 @@ export default function SiteActivity({activity}) {
                 </span>
                 <span className={styles.itemBody}>
                   <span className={styles.itemTitle}>{item.title}</span>
-                  <span className={styles.itemMeta}>{item.meta}</span>
+                  <span className={styles.itemMeta}>
+                    {item.meta}
+                    {item.description && <span className={styles.itemDesc}>{item.description}</span>}
+                  </span>
                 </span>
                 <time className={styles.date} dateTime={new Date(item.date).toISOString()}>
-                  {formatDate(item.date)}
+                  {formatListDate(item.date, today)}
                 </time>
               </Link>
             </li>
@@ -114,4 +134,10 @@ export default function SiteActivity({activity}) {
       </div>
     </section>
   );
+}
+
+const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+
+function formatWeekday(timestamp) {
+  return WEEKDAYS[new Date(timestamp).getDay()];
 }

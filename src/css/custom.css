@@ -59,3 +59,12 @@ html[data-theme='dark'] :not(pre) > code {
   background: rgba(231, 160, 138, 0.12);
   border-color: rgba(231, 160, 138, 0.28);
 }
+
+/* 页脚上方加一条和区块分隔一致的分隔线，整页看起来是一张纸。 */
+.footer {
+  border-top: 1px solid rgba(28, 25, 23, 0.12);
+}
+
+html[data-theme='dark'] .footer {
+  border-top-color: rgba(243, 239, 230, 0.14);
+}
