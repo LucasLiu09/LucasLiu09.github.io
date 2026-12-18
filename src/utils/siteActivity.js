@@ -29,17 +29,22 @@ export default async function loadSiteActivity({maxItems = 6} = {}) {
   const docs = await loadDocs();
   const all = [...posts, ...docs];
 
-  // 博客按发表日排，文档按文件修改时间排；各取前几条合并，保证两类都露面。
+  // 最新一篇博客做头条展示；其余条目仍按 博客+文档 混合，各取前几条合并。
+  const featured = [...posts].sort((a, b) => b.date - a.date)[0] || null;
   const feed = new Map();
   for (const item of [...posts.sort((a, b) => b.date - a.date).slice(0, 4), ...docs.sort(byModified).slice(0, 4)]) {
     feed.set(item.href, item);
   }
-  const items = [...feed.values()].sort((a, b) => b.date - a.date || b.modified - a.modified).slice(0, maxItems);
+  const items = [...feed.values()]
+    .filter((item) => !featured || item.href !== featured.href)
+    .sort((a, b) => b.date - a.date || b.modified - a.modified)
+    .slice(0, maxItems);
   const latest = all.reduce((max, item) => Math.max(max, item.modified), 0);
 
   return {
     updatedAt: latest || null,
     timeline: latest ? buildTimeline(all, latest) : [],
+    featured,
     items,
     totalDocs: docs.length,
     totalPosts: posts.length,
@@ -64,6 +69,7 @@ async function loadBlogPosts() {
       modified: stat.mtimeMs,
       meta: resolveAuthor(frontMatter.authors, authors),
       description: frontMatter.description || '',
+      tags: parseTags(frontMatter.tags),
     });
   }
   return posts;
@@ -138,6 +144,35 @@ function toDate(value, fallback) {
   if (value === undefined || value === null || value === '') return fallback;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? fallback : date;
+}
+
+/** 博客标签在 blog/tags.yml 里有中文 label；没有的用原 key。 */
+function parseTags(value) {
+  const keys = Array.isArray(value) ? value : value ? [value] : [];
+  const labels = readTagLabels();
+  return keys.map((key) => labels[key] || String(key)).filter(Boolean);
+}
+
+function readTagLabels() {
+  try {
+    const raw = fs.readFileSync(path.join(BLOG_DIR, 'tags.yml'), 'utf8');
+    const labels = {};
+    let current = null;
+    for (const line of raw.split(/\r?\n/)) {
+      const key = line.match(/^([^\s#][^:]*):\s*$/);
+      if (key) {
+        current = key[1].trim();
+        labels[current] = current;
+      }
+      const label = line.match(/^\s+label:\s*(.+?)\s*$/);
+      if (label && current) {
+        labels[current] = label[1].replace(/^['"]|['"]$/g, '');
+      }
+    }
+    return labels;
+  } catch {
+    return {};
+  }
 }
 
 function docHref(rel) {

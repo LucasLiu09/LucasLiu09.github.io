@@ -117,13 +117,19 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'projectManagerSidebar',
             position: 'right',
-            label: 'Project Management',
+            label: '项目管理',
           },
           {
             to: '/blog',
-            label: 'Blog',
+            label: '博客',
             position: 'right',
             activeBasePath: '/blog',
+          },
+          {
+            to: '/about',
+            label: '关于',
+            position: 'right',
+            activeBasePath: '/about',
           },
           {
             href: 'https://github.com/LucasLiu09/LucasLiu09.github.io',

@@ -226,6 +226,85 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 1px solid rgba(28, 25, 23, 0.1);
+}
+
+:global([data-theme='dark']) .list {
+  border-top-color: rgba(243, 239, 230, 0.12);
+}
+
+/* 最新一篇博客做头条：大标题 + 日期 + 导语 + 标签。 */
+.featured {
+  display: block;
+  padding: 0 0 1.35rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.14);
+  color: inherit;
+  text-decoration: none;
+}
+
+.featured:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.featured:hover .featuredTitle {
+  color: #9a3f22;
+}
+
+:global([data-theme='dark']) .featured {
+  border-bottom-color: rgba(243, 239, 230, 0.16);
+}
+
+:global([data-theme='dark']) .featured:hover .featuredTitle {
+  color: #e7a08a;
+}
+
+.featuredKicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.65rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+
+.featuredBadge {
+  padding: 0.1rem 0.42rem;
+  border-radius: 2px;
+  background: #9a3f22;
+  color: #f7f3ec;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+:global([data-theme='dark']) .featuredBadge {
+  background: #e7a08a;
+  color: #1c1917;
+}
+
+.featuredTags {
+  color: var(--ifm-color-emphasis-600);
+}
+
+.featuredTitle {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: Palatino, 'Palatino Linotype', 'Songti SC', Georgia, serif;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.featuredLead {
+  display: block;
+  margin-top: 0.5rem;
+  max-width: 44rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.98rem;
+  line-height: 1.75;
 }
 
 .list li + li {

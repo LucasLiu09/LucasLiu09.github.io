@@ -48,7 +48,7 @@ function heatLevel(count) {
 
 export default function SiteActivity({activity}) {
   if (!activity) return null;
-  const {updatedAt, timeline, items, totalDocs, totalPosts} = activity;
+  const {updatedAt, timeline, items, featured, totalDocs, totalPosts} = activity;
   if (!updatedAt || !items || items.length === 0) return null;
 
   // 这是静态页面，「今天」按构建时间算，构建后日期相对变化不会更新。
@@ -110,27 +110,47 @@ export default function SiteActivity({activity}) {
           </Link>
         </div>
 
-        <ol className={styles.list}>
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link className={styles.item} to={item.href}>
-                <span className={styles.type} data-type={item.type}>
-                  {TYPE_LABELS[item.type] || item.type}
-                </span>
-                <span className={styles.itemBody}>
-                  <span className={styles.itemTitle}>{item.title}</span>
-                  <span className={styles.itemMeta}>
-                    {item.meta}
-                    {item.description && <span className={styles.itemDesc}>{item.description}</span>}
-                  </span>
-                </span>
-                <time className={styles.date} dateTime={new Date(item.date).toISOString()}>
-                  {formatListDate(item.date, today)}
+        <div>
+          {featured && (
+            <Link className={styles.featured} to={featured.href}>
+              <span className={styles.featuredKicker}>
+                <span className={styles.featuredBadge}>头条</span>
+                <time dateTime={new Date(featured.date).toISOString()}>
+                  {formatListDate(featured.date, today)}
                 </time>
-              </Link>
-            </li>
-          ))}
-        </ol>
+                {featured.tags && featured.tags.length > 0 && (
+                  <span className={styles.featuredTags}>{featured.tags.slice(0, 2).join(' · ')}</span>
+                )}
+              </span>
+              <span className={styles.featuredTitle}>{featured.title}</span>
+              {featured.description && (
+                <span className={styles.featuredLead}>{featured.description}</span>
+              )}
+            </Link>
+          )}
+
+          <ol className={styles.list}>
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link className={styles.item} to={item.href}>
+                  <span className={styles.type} data-type={item.type}>
+                    {TYPE_LABELS[item.type] || item.type}
+                  </span>
+                  <span className={styles.itemBody}>
+                    <span className={styles.itemTitle}>{item.title}</span>
+                    <span className={styles.itemMeta}>
+                      {item.meta}
+                      {item.description && <span className={styles.itemDesc}>{item.description}</span>}
+                    </span>
+                  </span>
+                  <time className={styles.date} dateTime={new Date(item.date).toISOString()}>
+                    {formatListDate(item.date, today)}
+                  </time>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

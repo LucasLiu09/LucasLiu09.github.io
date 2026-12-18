@@ -71,11 +71,14 @@ function HomepageHeader() {
             <Link className={styles.primary} to="/docs/odoo/">
               查阅 Odoo
             </Link>
-            <Link className={styles.secondary} to="/docs/GenAI/">
-              查阅生成式 AI
+            <Link className={styles.secondary} to="/blog">
+              AI 资讯
             </Link>
             <Link className={styles.tertiary} to="/docs/project_manager/">
               项目管理
+            </Link>
+            <Link className={styles.tertiary} to="/about">
+              关于本站
             </Link>
           </div>
         </div>
