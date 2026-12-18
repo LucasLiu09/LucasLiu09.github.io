@@ -89,6 +89,17 @@ const config = {
     mermaid: true,
   },
 
+  // 站点自定义配置：组件可读取这里的默认值。
+  customFields: {
+    // <Mark> 高亮组件的默认值（组件内 <Mark color="..." animate={...}> 可逐处覆盖）。
+    mark: {
+      // 默认颜色，可选：amber / rose / red / yellow / green / teal / blue / purple / pink / gray
+      color: 'amber',
+      // 默认是否开启扫出动画
+      animate: true,
+    },
+  },
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig & import('@docusaurus/theme-mermaid').UserThemeConfig} */
     ({

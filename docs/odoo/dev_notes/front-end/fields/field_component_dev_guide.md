@@ -14,7 +14,7 @@ tags:
 
 # Field 开发指南
 
-在 Odoo 16 中，Field 组件基于 **OWL 2 (Odoo Web Library)** 框架构建。与旧版本不同，现在的字段开发更贴近现代前端框架的组件化模式。
+在 Odoo 16 中，Field 组件基于 <Mark color="blue">OWL 2 (Odoo Web Library)</Mark> 框架构建。与旧版本不同，现在的字段开发更贴近现代前端框架的组件化模式。
 
 ## 一、 Field 组件的五个核心组成部分
 
@@ -139,3 +139,9 @@ registry.category("fields").add("my_custom_widget", MyCustomField);
 ---
 
 最后更新日期：2026年1月26日
+
+## Mark 高亮展示
+
+<Mark>默认橙黄</Mark> · <Mark color="amber">amber</Mark> · <Mark color="rose">rose</Mark> · <Mark color="red">red</Mark> · <Mark color="yellow">yellow</Mark> · <Mark color="green">green</Mark> · <Mark color="teal">teal</Mark> · <Mark color="blue">blue</Mark> · <Mark color="purple">purple</Mark> · <Mark color="pink">pink</Mark> · <Mark color="gray">gray</Mark>
+
+无动画：<Mark animate={false}>静态高亮</Mark> · <Mark color="green" animate={false}>静态绿色</Mark>
