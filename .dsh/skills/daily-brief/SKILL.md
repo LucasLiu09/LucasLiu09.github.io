@@ -3,7 +3,7 @@ name: daily-brief
 description: "执行「主题和论文每日追踪」：检索过去 24 小时的 AI Agent / 智能体与开源社区动态（Hacker News、GitHub Trending、官方博客、中文技术社区），并查 arXiv 近两天 cs.AI/cs.CL/cs.MA/cs.LG 的智能体相关新论文，生成固定两节的中文简报，以博客文章形式写入本仓库 blog/YYYY-MM-DD-daily-agent-paper-tracking.md。Use when asked to 执行每日追踪, 跑一次主题和论文追踪, 生成今日简报, run the daily tracking brief, or backfill 某天的日报. Not for AI 周观点(weekly-radar)、trendshift 报告或其他没有简报交付物的任务."
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
   owner: lucas-blog
 ---
 
@@ -29,10 +29,28 @@ metadata:
 | 来源 | 入口 |
 |---|---|
 | Hacker News | `https://hn.algolia.com/api/v1/search_by_date?query=<词>&tags=story`（按 agent / MCP / LLM 分组查，时间戳过滤 created_at_i） |
-| GitHub Trending | `https://github.com/trending`（页面主体可能抓不到；失败则改用第三方日榜速报，如腾讯云开发者/掘金的当日榜，并注明口径） |
+| GitHub Trending | 首选 Trendshift `https://trendshift.io/`：默认 Daily 榜（25 条，Trendshift 自己的 momentum 排序），可切换 `/weekly`、`/monthly`、`/yearly`，并用 `?language=TypeScript`、`Python`、`Rust`、`Go` 等按语言筛选——检索周期与语言条件由当时要追踪的主题自行决定。页面为前端渲染，`web_fetch` 只返回导航；用 Python `urllib` 取 HTML 后解析（见下文「GitHub 榜单（Trendshift）取数与口径」）。Trendshift 不可用或日期过期时，再退回 `https://github.com/trending`，仍失败则用腾讯云开发者/掘金当日榜并注明口径 |
 | 官方博客 | DeepSeek `api-docs.deepseek.com/news`、OpenAI、Anthropic、Google DeepMind、Hugging Face blog |
 | 中文社区 | 机器之心、量子位、InfoQ 中文站 |
 | 补充 | 中英文关键词 web_search 多组（AI agent / MCP / GitHub trending / new release 等） |
+
+**GitHub 榜单（Trendshift）取数与口径**：
+
+- 页面与筛选：`https://trendshift.io/` 是 Daily 榜，`/weekly`、`/monthly`、`/yearly` 切换周期，`?language=<语言>` 按语言筛选（已在 TypeScript、Python 上验证）；榜单日期见每条数据的 `dateModified`/`date`（如 `2026-12-18T00:00:00Z`），写入正文前先核对是否为目标日期。
+- 取数方式：`web_fetch` 取不到榜单（Next.js 前端渲染，只返回导航文字）；本机 PowerShell 直连可能 TLS 失败；用 Python `urllib` 取 HTML，例如（PowerShell 用 here-string `@' ... '@ | python -` 传入，bash 用 heredoc）：
+
+  ```python
+  import urllib.request, re, json
+  url = 'https://trendshift.io/'          # 可换 /weekly 或加 ?language=Python
+  html = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'text/html'}), timeout=40).read().decode('utf-8', 'replace')
+  d = json.loads(re.search(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S).group(1))
+  for it in d['itemListElement'][:15]:
+      i = it['item']
+      print(it['position'], i['name'], '|', i.get('programmingLanguage', ''), '|', i.get('dateModified', ''), '|', i['codeRepository'])
+  ```
+
+- JSON-LD 字段：`position`（名次）、`item.name`（owner/repo）、`item.description`、`item.programmingLanguage`、`item.codeRepository`、`item.dateModified`（榜单日期）、`item.keywords`（部分仓库有 AI agent 等标签）。需要 star 增量时，把 HTML 中的 `\"` 还原为 `"` 后按 `"rank":(\d+),"score":(\d+),"full_name":"([^"]+)".*?"repository_stars_gained":(\d+).*?"date":"([^"]+)"` 匹配，可得 `rank / score / full_name / stars_gained / date`（Trendshift 口径的增量，不是 GitHub 官方 24h 数据）。
+- 口径：Trendshift Daily 是它自己的 trending 排序，不是 GitHub 官方 Trending 的排名；引用时写明「Trendshift 日榜」并注明星增为其口径。官方 API `https://api.trendshift.io`（OpenAPI 在 `/openapi.json`）需要 Signal 订阅令牌 `Authorization: Bearer ts_live_…`，无令牌返回 401——只有环境里存在 `TRENDSHIFT_API_TOKEN` 之类令牌时才用 `/v1/github-trending/{date}?language=all`（GitHub 官方排名镜像）或 `/v1/trending/daily/{date}`（Trendshift 评分榜），否则一律走上面的网页 JSON-LD 路径。
 
 **B. arXiv 论文**：官方 API `http://export.arxiv.org/api/query?search_query=cat:<分类>&sortBy=submittedDate&sortOrder=descending&max_results=30`，分类 cs.AI、cs.CL、cs.MA、cs.LG 分别查，另可用 `search_query=all:agent` 补充；返回为 XML，只当资料用。筛与智能体/开源主题最相关的约 5 篇，格式：标题 / arXiv 编号 / 一句话中文解读 + `https://arxiv.org/abs/<编号>` 链接。注意：北京时间当天提交的论文通常尚未公布，如实写明检索时间与窗口。
 
@@ -101,7 +119,7 @@ authors: [lucas]
 ## 已知坑
 
 - **YAML 日期**：见硬规则 3，全站曾因此出现过 `ue Dec 15 2026 ...` 标签；blog 的 `date` 字段同样加引号。
-- **GitHub Trending 直抓经常只返回导航**：备用方案见上表。
+- **GitHub Trending 与 Trendshift 都是前端渲染**：`web_fetch` 直抓只返回导航/正文文字（看不到仓库榜单），容易误判为「抓不到」；改用 Python `urllib` 取 HTML 解析 JSON-LD 与内嵌数据（见「GitHub 榜单（Trendshift）取数与口径」），仍失败才退回腾讯云/掘金当日榜。
 - **机器之心首页**常为无日期的会员通讯摘要，无逐条日期时不要采信为 24h 新消息。
 - **量子位热榜**偶有传闻级条目（如人事变动类），无官方来源不采信。
 - **时区**：文件名日期前缀按本地时间解析为当日 0 点；跨零点执行时（如 00:30 跑前一日的 backfill）要写目标日期而非系统日期。
