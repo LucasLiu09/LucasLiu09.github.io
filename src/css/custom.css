@@ -144,7 +144,8 @@ html[data-theme='dark'] .footer {
   transition-delay: calc(var(--reveal-index, 0) * 70ms);
 }
 
-.reveal.reveal-init.is-visible .revealItem {
+/* 选择器多带一层 .revealList，避免压缩后规则顺序变化时被上面的 opacity:0 盖住。 */
+.reveal.reveal-init.is-visible .revealList .revealItem {
   opacity: 1;
   transform: none;
 }

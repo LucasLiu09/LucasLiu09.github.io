@@ -1,11 +1,37 @@
 import fs from 'fs';
 import path from 'path';
 import {fileURLToPath} from 'url';
+import {execFileSync} from 'child_process';
 import {parseMarkdownFile, DEFAULT_PARSE_FRONT_MATTER} from '@docusaurus/utils';
 
 const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BLOG_DIR = path.join(SITE_DIR, 'blog');
 const DOCS_DIR = path.join(SITE_DIR, 'docs');
+
+const LAST_COMMIT_CACHE = new Map();
+
+/**
+ * 文件的最后提交时间（毫秒）。CI 是全新 checkout，文件 mtime 都是构建时间，
+ * 不能作为“最近更新”的日期，所以优先用 git 提交时间；拿不到再退回 mtime。
+ */
+function lastCommitTime(file, fallback) {
+  const key = path.relative(SITE_DIR, file).replace(/\\/g, '/');
+  if (LAST_COMMIT_CACHE.has(key)) return LAST_COMMIT_CACHE.get(key) ?? fallback;
+
+  let result = null;
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%ct', '--', key], {
+      cwd: SITE_DIR,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (out) result = Number(out) * 1000;
+  } catch {
+    result = null;
+  }
+  LAST_COMMIT_CACHE.set(key, result);
+  return result ?? fallback;
+}
 
 const DOC_SECTIONS = {
   odoo: 'Odoo',
@@ -66,7 +92,7 @@ async function loadBlogPosts() {
       title: frontMatter.title || parsed.contentTitle || path.basename(file, '.md'),
       href: `/blog/${frontMatter.slug || path.basename(file, '.md')}`,
       date,
-      modified: stat.mtimeMs,
+      modified: lastCommitTime(file, stat.mtimeMs),
       meta: resolveAuthor(frontMatter.authors, authors),
       description: frontMatter.description || '',
       tags: parseTags(frontMatter.tags),
@@ -84,12 +110,13 @@ async function loadDocs() {
     const {frontMatter} = parsed;
     const stat = fs.statSync(file);
     const rel = path.relative(DOCS_DIR, file).replace(/\\/g, '/');
+    const modified = lastCommitTime(file, stat.mtimeMs);
     docs.push({
       type: 'doc',
       title: frontMatter.title || parsed.contentTitle || path.basename(file, '.md'),
       href: docHref(rel),
-      date: stat.mtime,
-      modified: stat.mtimeMs,
+      date: new Date(modified),
+      modified,
       meta: DOC_SECTIONS[rel.split('/')[0]] || '文档',
       description: frontMatter.description || '',
     });
