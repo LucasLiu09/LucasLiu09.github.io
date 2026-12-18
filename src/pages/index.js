@@ -68,7 +68,7 @@ function HomepageHeader() {
             {siteConfig.tagline}
           </p>
           <p className={styles.lead} style={{'--enter-index': 2}}>
-            主要记录 Odoo 的开发，用法与源码一并收录。生成式 AI 与项目管理附于其后。
+            以 Odoo 开发为主，把用法和源码放在一起讲。也记一些 AI 与项目管理的东西。
           </p>
           <div className={styles.actions} style={{'--enter-index': 3}}>
             <Link className={styles.primary} to="/docs/odoo/">
@@ -154,7 +154,7 @@ export default function Home() {
   return (
     <Layout
       title="首页"
-      description="Lucas 的笔记。以 Odoo 16 的开发为主，另有生成式 AI 与项目管理。">
+      description="Lucas 的笔记。以 Odoo 开发为主，把用法和源码放在一起讲。也记一些 AI 与项目管理的东西。">
       <main className={styles.page}>
         <HomepageHeader />
         <StartHere />
