@@ -57,6 +57,7 @@ const config = {
         blog: {
           showReadingTime: false,
           postsPerPage: 10,
+          blogSidebarCount: 'ALL',
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
